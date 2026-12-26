@@ -61,8 +61,7 @@ const sections = [...document.querySelectorAll('section[id]')]
 const navLinks = [...menu.querySelectorAll('a')]
 let activeSection
 function highlight() {
-  const current = sections.findLast(s =>
-    !(s.id === 'education' && innerWidth > 760) && s.getBoundingClientRect().top <= 145)
+  const current = sections.findLast(s => s.getBoundingClientRect().top <= 145)
   const target = location.pathname.startsWith('/projects/') ? 'projects' : location.pathname.startsWith('/research/') ? 'research' : current?.id
   if (activeSection === target) return
   activeSection = target

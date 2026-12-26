@@ -65,78 +65,6 @@ ${repeat(6,j=>`<path d="M${j%2*44+14} ${11+j*28}H${130+j*5}L185 ${52+j*12}H210" 
 <rect x="210" y="32" width="100" height="100" rx="16" fill="#173659"/>
 <rect x="220" y="42" width="80" height="80" rx="10" stroke="#7fc0ff"/>
 <path d="M244 70l-12 12 12 12m32 0 12-12-12-12m-10-8-12 40" stroke="#d6f4ff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`
-// Isometric illustrations for the two timeline headers.
-const laptop=`<svg viewBox="0 0 270 180" fill="none" stroke-linejoin="round" stroke-linecap="round">
-<g stroke="#b3481c" stroke-width="1.6" opacity=".53">
-  <path d="M3 59h22l14-16h22m133 96h34l12-18h21M200 37h24l12-16h17" stroke-dasharray="3 5"/>
-  <circle cx="5" cy="59" r="3"/><circle cx="254" cy="21" r="3"/><circle cx="263" cy="121" r="3"/>
-</g>
-<path d="m28 130 111 45 105-35-121-36Z" fill="#bd4b17" opacity=".16"/>
-<g stroke="#302737" stroke-width="2.4">
-  <path d="m31 122 101-39 106 43v8l-99 36-108-41Z" fill="#ee7840"/>
-  <path d="m31 122 107 40 100-36-107-40Z" fill="#fff0cf"/>
-  <path fill="#453649" d="M115 17q1-9 10-7l107 34q7 2 5 11l-10 74-123-43Z"/>
-  <path fill="#263044" d="M109 20q1-9 10-7l106 34q8 2 6 11l-10 73-123-42Z"/>
-</g>
-<g transform="matrix(1 .33 -.135 1 116 22)">
-  <rect width="109" height="61" rx="3" fill="#111a2b"/>
-  <path d="M0 12h109" stroke="#3b465f" stroke-width="1.6"/>
-  <circle cx="6" cy="6" r="2" fill="#ff8754"/><circle cx="13" cy="6" r="2" fill="#ffcd69"/><circle cx="20" cy="6" r="2" fill="#55e2ae"/>
-  <g stroke-width="3">
-    <path d="M9 21h20m-14 8h15M9 52h11" stroke="#ff8b54"/>
-    <path class="code-line" d="M35 21h37m-36 8h16m-33 8h41m-45 8h21" stroke="#fff1dd"/>
-    <path class="code-line later" d="M79 21h12m-33 8h23m-15 8h24M42 45h16" stroke="#67cdbd"/>
-    <path class="caret" d="M26 50v5" stroke="#ffab40"/>
-  </g>
-</g>
-<g transform="matrix(1 .37 -1 .36 106 95)">
-  <rect width="96" height="43" fill="#3a3547" rx="3"/>
-  <path d="M0 11h96M0 22h96M0 33h96M12 0v43M24 0v33M36 0v33M48 0v33M60 0v33M72 0v33M84 0v43" stroke="#ffdfc2" stroke-width="2"/>
-  <rect x="31" y="47" width="36" height="17" rx="2" fill="#e9c7af" stroke="#9e7763"/>
-</g>
-<g class="code-window">
-  <g transform="matrix(1 -.32 0 1 34 68)" stroke-linejoin="round">
-    <rect x="-4" y="-4" width="64" height="45" rx="7" fill="#ffba72" stroke="#82361d" stroke-width="2.3"/>
-    <rect width="64" height="45" rx="7" fill="#ff601e" stroke="#82361d" stroke-width="2.3"/>
-    <path d="m20 14-9 9 9 8m23-17 9 9-9 8m-8-21-7 25" stroke="#fff6df" stroke-width="4.7"/>
-  </g>
-</g>
-<path class="shine" d="M72 10q1 12 13 13-12 1-13 13-1-12-13-13 12-1 13-13M250 67q1 7 8 8-7 1-8 8-1-7-8-8 7-1 8-8" fill="#ff661b"/>
-</svg>`
-const bookLayer=colour=>`<path d="m52 107 83-32 89 35v20l-84 35-88-35q-9-9 0-23Z" fill="${colour}"/>
-  <path d="m140 145 80-32v14l-80 33Z" fill="#fff5d6"/>
-  <path d="m145 150 57-23m-43 22 59-24" stroke="#c8ac8b" stroke-width="1.3"/>
-  <path d="M52 107l88 35v23" fill="none"/>
-  <path d="m65 118 55 22" stroke="#fff6cd" stroke-width="3"/>`
-const cap=`<svg viewBox="0 0 270 180">
-<g fill="none" stroke="#606cbb" stroke-width="1.7" opacity=".64">
-  <path d="m7 83 52-47 73 24 85-35 43 47" stroke-dasharray="4 5"/>
-  <circle cx="8" cy="83" r="3"/><circle cx="59" cy="36" r="3"/><circle cx="217" cy="25" r="3"/><circle cx="260" cy="72" r="3"/>
-</g>
-<path d="m23 134 110 41 108-38-118-41Z" fill="#4443ab" opacity=".21"/>
-<g stroke="#242a51" stroke-linejoin="round" stroke-width="2">
-  <g transform="translate(-9 1)">${bookLayer('#526bd9')}</g>
-  <g transform="translate(4 -22)">${bookLayer('#ff854c')}</g>
-  <path d="m56 85 89 35 83-32-88-35Z" fill="#ffab70"/>
-  <path d="m161 124 12-5v25l-6-3-6 8Z" fill="#4168ca"/>
-</g>
-<g class="mortarboard" stroke-linejoin="round" stroke="#172343" stroke-width="2.4">
-  <path d="M84 53v36q51 34 102 0V53Z" fill="#213456"/>
-  <path d="M136 60v44q25-1 50-15V53Z" fill="#111d37"/>
-  <path d="m39 48 98-34 95 34v7l-95 36-98-36Z" fill="#243357"/>
-  <path d="m39 48 98-34 95 34-95 36Z" fill="#445997"/>
-  <path d="m56 48 81-28 78 28-78 29Z" fill="#344575" stroke="#6578b5" stroke-width="1.7"/>
-  <path d="m137 48-65 14v10" stroke="#ffbd35" stroke-width="4" fill="none"/>
-  <ellipse cx="137" cy="47" rx="8" ry="4.5" fill="#ffcb4c" stroke-width="1.6"/>
-  <g class="tassel" stroke="#a56124" stroke-width="1.6">
-    <path d="M72 70v24" stroke="#f39930" stroke-width="4"/>
-    <path d="M70 92q-7 8-7 28 9 5 18 0 0-20-7-28Z" fill="#ffb938"/>
-    <circle cx="72" cy="92" r="5" fill="#ffe19b"/>
-    <path d="m72 100-2 17" stroke="#fff1b0"/>
-  </g>
-</g>
-<path class="shine" d="M37 61q1 13 14 14-13 1-14 14-1-13-14-14 13-1 14-14M239 58q2 10 11 11-9 1-11 11-1-10-11-11 10-1 11-11" fill="#5365cf"/>
-</svg>`
 const community=`<svg viewBox="0 0 340 150">
 ${repeat(5,i=>`<g transform="translate(${38+i*65} ${22+Math.sin(i*1.9)*9})">
   <g class="cheer" style="--d:-${i*.34}s" fill="${['#147869','#ffba52','#fc6124','#6851bc','#3f93a7'][i]}">
@@ -182,7 +110,7 @@ const mail=`<svg viewBox="0 0 515 184" fill="none" stroke-width="2.5" stroke="cu
 <path d="M0 47l67 43 67-43v82H0Z" fill="#ffb05d"/><path d="M0 129l67-48 67 48Z" fill="#ff874f"/></g>
 <g class="send-plane"><path d="M-15-15 24 0l-39 15 9-15Z" fill="var(--orange)"/><path d="M-6 0h25"/></g></svg>`
 
-const scenes={projects:blueprints,skills:chip,experience:laptop,education:cap,leadership:community,achievements:award,certs:seal,volunteering:grow,contact:mail}
+const scenes={projects:blueprints,skills:chip,leadership:community,achievements:award,certs:seal,volunteering:grow,contact:mail}
 // Wide layers sit behind the text. Keep detailed motion near the edges.
 const backgrounds={
   skills:repeat(2,k=>`<g transform="translate(${k*1440} 0) scale(${k?-1:1} 1)">

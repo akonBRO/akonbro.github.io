@@ -1,6 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 66 50" fill="none">
-<path stroke="#fe5a20" stroke-width="5.8" stroke-linejoin="round" class="brackets" d="M15 11 3 24l12 13M49 11l12 13-12 13"/>
-<path class="trace" stroke="currentColor" stroke-width="5.5" stroke-linejoin="round" d="M41 8H26l-5 5v5l22 12v5l-5 5H23"/>
-<circle cx="41" cy="8" r="5" fill="currentColor"/><circle cx="23" cy="40" r="5" fill="currentColor"/>
-<g fill="var(--bg,#fff)"><circle cx="41" cy="8" r="1.9"/><circle cx="23" cy="40" r="1.9"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="15" fill="#181817"/>
+  <path d="M42 24C60 10 57 6 36 13 17 19 6 31 20 32 32 33 50 34 35 45 19 55 1 57 12 49 23 42 44 41 54 36" stroke="#fffaf1" fill="none" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="49" cy="49" r="5" fill="#ff5b21"/>
 </svg>

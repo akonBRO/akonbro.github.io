@@ -40,7 +40,11 @@ const dialog = home.match(/<dialog id="cv"[\s\S]+?<\/dialog>/)?.[0]
 assert(dialog && dialog.includes('download=') && dialog.includes('Download CV'))
 assert(home.includes('View CV') && !home.replace(dialog,'').includes('Download CV'))
 assert.equal((home.match(/\sdownload=/g)||[]).length,1)
-assert.equal((home.match(/class="history-title"/g)||[]).length,2)
+for (const id of ['experience','education']) {
+  assert(home.includes('id="'+id+'" class="block chapter"'))
+}
+assert(home.includes('class="script" pathLength="1"'))
+assert.equal((home.match(/class="sculpture"/g)||[]).length,2)
 assert(home.includes('Winner · Nextern'))
 assert(html.get('/projects/nextern/').includes('won the System Analysis and Design Project Showcase'))
 assert(html.get('/').includes('id="research"'))

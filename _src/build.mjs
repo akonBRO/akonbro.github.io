@@ -79,8 +79,8 @@ const socials = `<div class="socials"><a href="https://github.com/akonBRO" aria-
 const nav = {hero:'Home',projects:'Projects',research:'Research',about:'About',experience:'Experience'}
 const more = {skills:'Skills',education:'Education',leadership:'Community & clubs',achievements:'Awards',certs:'Credentials',volunteering:'Volunteering'}
 const navLinks = links => list(Object.entries(links), ([id,name])=>`<a href="/#${id}">${esc(name)}</a>`)
-const symbol = readFileSync('public/icon.svg','utf8').replace('<svg ','<svg aria-hidden="true" ')
-const logo = `<a class="logo" href="/#hero" aria-label="Sabbir Akon home">${symbol}<span>Sabbir <b>Akon</b></span></a>`
+const signature = readFileSync('_src/signature.svg','utf8').replace('<svg ','<svg aria-hidden="true" ')
+const logo = `<a class="logo" href="/#hero" aria-label="Sabbir Akon home">${signature}</a>`
 
 function page(route, title, description, body) {
   const home = route === '/'
@@ -151,25 +151,34 @@ function card(p) {
 }
 const filters = categories => `<div class="filters" role="group" aria-label="Categories">${list(['All',...categories],c=>`<button aria-pressed="${c==='All'}">${c}</button>`)}</div>`
 const heading = title => `<h2>${esc(title)}</h2>`
-const timeline = entries => list(entries,([title,org,date,note],index)=>{
-  const name = entries === clubs ? title : org.split(/,| · /)[0]
-  const badge = mark(name) || `<span class="mark monogram" aria-hidden="true">${name==='Zentorra'?'Z':name==='Udayan Science Club'?'USC':'BULDF'}</span>`
-  const detail = entries === education
-    ? `<div class="study-links"><span class="grade">${esc(note)}</span>${index===0?`<a href="/research/">Read thesis ${icon('arrow')}</a>`:''}</div>`
-    : `<p>${esc(note)}</p>`
-  return `<article class="entry">${badge}<div><small>${date}</small><h3>${esc(title)}</h3><strong>${esc(org)}</strong>${detail}</div></article>`
+const clubEntries = list(clubs,([title,org,date,note])=>{
+  const badge = mark(title) || `<span class="mark monogram" aria-hidden="true">${title==='Udayan Science Club'?'USC':'BULDF'}</span>`
+  return `<article class="entry">${badge}<div><small>${date}</small><h3>${esc(title)}</h3><strong>${esc(org)}</strong><p>${esc(note)}</p></div></article>`
 })
-function historyPanel(id, title, entries) {
+
+function chapter(id,title,entries) {
+  const work = id === 'experience'
   const start = entries.at(-1)[2].match(/\d{4}/)[0]
   const end = entries[0][2].split(' ').at(-1)
-  return `<section id="${id}" aria-labelledby="${id}-title">
-    <div class="history-title">
-      <div><h2 id="${id}-title">${title}</h2>
-        <span class="timespan">${start}<span aria-hidden="true"></span><span class="sr"> to </span>${end}</span>
+  const records = list(entries,([role,org,date,note],index)=>{
+    const badge = mark(org.split(/,| · /)[0]) || `<span class="mark monogram" aria-hidden="true">Z</span>`
+    const description = work ? `<p>${esc(note)}</p>`
+      : `<div class="results"><span>${esc(note)}</span>${index===0?`<a href="/research/">Read thesis ${icon('arrow')}</a>`:''}</div>`
+    return `<article class="milestone">
+      ${badge}
+      <div><small>${esc(date)}</small><h3>${esc(role)}</h3>
+        <strong>${esc(org)}</strong>${description}
       </div>
-      ${scene(id)}
+    </article>`
+  })
+  return `<section id="${id}" class="block chapter" aria-labelledby="${id}-title">
+    <div class="chapter-intro">
+      <div><span class="years">${start}<span class="sr"> to </span>${icon('arrow')}${end}</span>
+        <h2 id="${id}-title">${title}</h2>
+      </div>
+      <canvas class="sculpture" width="500" height="430" aria-hidden="true"></canvas>
     </div>
-    ${timeline(entries)}
+    <div class="milestones">${records}</div>
   </section>`
 }
 function rows(entries, symbol) {
@@ -230,11 +239,9 @@ ${skyline}
   return `<a href="/projects/${slug}/">${esc(project.title)} ${icon('up')}</a>`
 })}</div></details>`)}</div>
 <p><strong>Languages</strong> · Bangla (native), English (professional), Hindi and Spanish (limited working proficiency)</p></section>
-<div class="block split history">
-${historyPanel('experience','Experience',experience)}
-${historyPanel('education','Education',education)}
-</div>
-<section id="leadership" class="block">${scene("leadership")}${heading('Community & clubs')}<div class="club-grid">${timeline(clubs)}</div></section>
+${chapter('experience','Experience',experience)}
+${chapter('education','Education',education)}
+<section id="leadership" class="block">${scene("leadership")}${heading('Community & clubs')}<div class="club-grid">${clubEntries}</div></section>
 <section id="achievements" class="block filterable">${scene("achievements")}
 <div class="section-head">${heading('Awards & recognition')}${filters(['Technology','Football'])}</div>
 <div class="rows">${rows(awards,'cup')}</div></section>

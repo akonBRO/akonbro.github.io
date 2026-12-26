@@ -1,4 +1,5 @@
 import { createHeart } from './research.js'
+import { createSculpture } from './chapters.js'
 // The hero and research illustration share a single animation clock.
 ;(() => {
   const html = document.documentElement
@@ -17,11 +18,12 @@ import { createHeart } from './research.js'
   const clamp = (x,a=0,b=1) => Math.min(b,Math.max(a,x))
   const frac = n => n - Math.floor(n)
   const rand = n => frac(sin(n * 53.1 + 51.7)*8951.13)
-  let active,previous=0,frame=0,seconds=0,dirty=true,width,height,scale,sections,heartSize
+  let heroPainted=false,active,previous=0,frame=0,seconds=0,dirty=true,width,height,scale,sections,heartSize
   let dark=false,tone,ink
   let pointerX=0,pointerY=0,px=0,py=0,reach=0,tracking=false
   const offscreen = rect => rect.bottom < 0 || rect.top > height
   const views = hero ? [hero] : []
+  const sculptures = [...document.querySelectorAll('.sculpture')].map(createSculpture)
   const drawHeart = scan ? createHeart(heart,scan,request) : null
 
   function resizeCanvas(canvas,context,w,h) {
@@ -39,9 +41,10 @@ import { createHeart } from './research.js'
     // Cache section bounds until content or viewport dimensions change.
     sections = [...views].map(el=>{
       const box=el.getBoundingClientRect()
-      return {id:el.id || (el.classList.contains('history')?'history':'page'),
+      return {id:el.id,
         y:box.top+scrollY,h:box.height}
     })
+    for (const art of sculptures) art.resize()
     if (scan) {
       const box=heart.getBoundingClientRect()
       heartSize={w:box.width,h:box.height,y:box.top+scrollY}
@@ -221,17 +224,27 @@ import { createHeart } from './research.js'
     px+=(pointerX-px)*.23
     py+=(pointerY-py)*.23
     reach=active?reach+((tracking?1:0)-reach)*.19:0
-    if(hero) ctx.clearRect(0,0,width,height)
     const scroll=scrollY
+    if(heroPainted)ctx.clearRect(0,0,width,height)
+    heroPainted=false
     for (const {id,y,h} of sections) {
       const top=y-scroll
-      if(top<height && top+h>0)scene(id,h,top,seconds)
+      if(top<height && top+h>0){
+        scene(id,h,top,seconds)
+        heroPainted=true
+      }
     }
     const heartVisible = scan && heartSize.y<height+scroll && heartSize.y+heartSize.h>scroll
     const nearTop = hero && scroll < sections[0].y+sections[0].h+110
     if (heartVisible) drawHeart(seconds,heartSize)
     if (active && nearTop && !offscreen(belt.getBoundingClientRect()))moveBelt(now,delta)
-    if (active && (nearTop || heartVisible))request()
+    let artVisible=false
+    for(const art of sculptures){
+      if(offscreen(art.canvas.getBoundingClientRect()))continue
+      art.draw(seconds,dark,active)
+      artVisible=true
+    }
+    if (active && (nearTop || heartVisible || artVisible))request()
   }
 
   function saveMotion(value) {
@@ -261,6 +274,7 @@ import { createHeart } from './research.js'
   const watch=new ResizeObserver(refresh)
   watch.observe(document.body)
   views.forEach(el=>watch.observe(el))
+  sculptures.forEach(art=>watch.observe(art.canvas))
   new MutationObserver(request).observe(html,{attributes:true,attributeFilter:['data-theme','data-focus']})
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden){cancelAnimationFrame(frame);frame=0}
@@ -317,6 +331,6 @@ import { createHeart } from './research.js'
         {duration:550,delay,easing:'cubic-bezier(.2,.72,.21,1)',fill:'backwards'})
     }
   },{rootMargin:'0px 0px 16px'})
-  document.querySelectorAll('main h2,.project,.row,.entry,.skill,.plate,.detail .split,form').forEach(el=>reveal.observe(el))
+  document.querySelectorAll('main h2,.project,.row,.entry,.milestone,.skill,.plate,.detail .split,form').forEach(el=>reveal.observe(el))
   html.classList.add('js')
 })()

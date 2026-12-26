@@ -1,5 +1,5 @@
 /* The illustration in each heading and its full-width background form one scene. */
-.block,.sub,.history section{position:relative;isolation:isolate}
+.block,.sub{position:relative;isolation:isolate}
 .block,.sub{--head:99px}
 .drawing,.scenery{position:absolute;pointer-events:none;user-select:none;z-index:-1}
 .drawing{right:1%;top:var(--head);transform:translateY(-50%)}

@@ -1,117 +1,94 @@
-/* Two timelines share row tracks so logos and titles stay level when text wraps. */
-.history{
-  --pad:clamp(19px,2.05vw,30px);--badge:55px;--space:clamp(14px,1.4vw,21px);
-  column-gap:clamp(18px,2.2vw,32px);row-gap:0
+/* Separate full-width chapters with open typography and fine rules. */
+.chapter{
+  --tone:#3552ac;--hair:#5e6b8c42;--copy:#4c5465;--title:#161f36;
+  display:grid;grid-template-columns:minmax(0,39%) minmax(0,1fr);gap:6%;
+  padding-block:clamp(78px,7vw,122px);border-top:0;color:var(--title)
 }
-.history section{
-  --tone:var(--accent);--highlight:#ff6a29;--tint:#ffeadb;--grid:#e17c463b;
-  border-radius:26px;border:1px solid color-mix(in srgb,var(--tone) 16%,var(--line));
-  background:var(--surface);box-shadow:0 12px 30px -17px #3b2d191c;
+.chapter{scroll-margin-top:-20px}
+.chapter:before{content:""}
+#experience{--tone:#ff996c;--hair:#ffead73a;--copy:#c8c2bf;--title:#fff9f2}
+#experience:before{
+  background:radial-gradient(ellipse 37% 68% at 21% 62%,#a8471930,transparent),
+    radial-gradient(ellipse 34% 86% at 100% 0%,#b8624b0f,transparent),#171615
 }
-#education{--tone:#4052b1;--highlight:#6677eb;--tint:#e8eaff;--grid:#6366c939}
-[data-theme=dark] .history section{--tint:#41291f;--grid:#ffa57330}
-[data-theme=dark] #education{--tone:#acbaff;--tint:#222844;--grid:#a6bbff30}
-@supports(grid-template-rows:subgrid){
-  @media(min-width:761px){
-    .history section{display:grid;grid-row:span 4;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr)}
+#education:before{
+  background:radial-gradient(ellipse 40% 58% at 22% 65%,#c6d4ffb5,transparent),
+    linear-gradient(105deg,#f1f4ff,#fbfaf7 90%)
+}
+[data-theme=dark] #education{--tone:#a0b7ff;--hair:#a3beff47;--copy:#c5cedd;--title:#f2f6ff}
+[data-theme=dark] #education:before{
+  background:radial-gradient(ellipse 44% 68% at 21% 62%,#3356aa46,transparent),#111722
+}
+.chapter-intro{position:relative;align-self:start}
+.chapter .years{
+  display:flex;align-items:center;gap:14px;font-size:15px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--tone)
+}
+.years .icon{width:25px;height:25px;stroke-width:1.4}
+.chapter h2{margin:12px 0 0 -.045em;font-size:clamp(46px,5.75vw,78px);letter-spacing:-.06em;line-height:1.09}
+.sculpture{display:block;width:113%;margin:22px 0 -22px -10%;height:auto;aspect-ratio:500/430}
+.milestone{
+  display:grid;grid-template-columns:60px 1fr;gap:clamp(18px,1.8vw,28px);
+  position:relative;padding-block:32px 36px
+}
+.milestone:first-child{padding-top:1px}
+.milestone:last-child{padding-bottom:0}
+.milestone+.milestone{border-top:1px solid var(--hair)}
+.milestone+.milestone:before{
+  content:"";position:absolute;inset:-1px 0 auto;height:1px;
+  background:var(--tone);transform:scaleX(0);transform-origin:left;transition:transform .56s ease
+}
+.milestone:is(:hover,:focus-within):before{transform:scaleX(1)}
+.milestone .mark{border-radius:50%;box-shadow:none;border:none;margin-top:2px}
+.milestone .mark img{width:77%;height:77%}
+.milestone .mark img[src$="algoverse.jpg"]{width:100%;height:100%;object-fit:cover}
+#experience .monogram{background:#fffbf7;color:#26232b}
+.milestone:hover .mark{transform:scale(1.08)}
+.milestone small{display:block;color:var(--tone);font-size:14px;line-height:1.5;font-weight:680;letter-spacing:.018em}
+.milestone h3{font-size:clamp(23px,2.17vw,31px);letter-spacing:-.045em;line-height:1.22;margin:6px 0 7px}
+.milestone strong{display:block;font-weight:570;font-size:17px;line-height:1.4;letter-spacing:-.012em}
+.milestone p,.results{margin-top:12px;color:var(--copy);font-size:16px;max-width:55ch;line-height:1.64}
+.results,.results a{display:flex;align-items:center}
+.results{gap:8px 22px;flex-wrap:wrap;font-weight:570;font-variant-numeric:tabular-nums}
+.results a{color:var(--tone);gap:8px;font-weight:750}
+.results a:hover{text-decoration:underline;text-underline-offset:4px}
+.results .icon{transition:transform .25s}
+.results a:hover .icon{transform:translateX(4px)}
+.results a:focus-visible{outline-color:var(--tone)}
+@media(min-width:861px){
+  @supports(position:sticky){
+    .chapter-intro{position:sticky;top:calc(var(--bar) + 38px)}
   }
 }
-.history-title{
-  position:relative;display:flex;align-items:center;isolation:isolate;min-height:clamp(126px,12.5vw,173px);
-  padding:20px var(--pad);overflow:hidden;border-radius:25px 25px 0 0;background:var(--tint)
+@media(max-width:1080px){
+  .chapter{grid-template-columns:37% 1fr;gap:5%}
+  .milestone{grid-template-columns:52px 1fr}
+  .milestone .mark{width:52px;height:52px}
+  .milestone p,.results,.milestone strong{font-size:16px}
 }
-.history-title:before{
-  content:"";position:absolute;inset:0;z-index:-2;
-  mask-image:linear-gradient(100deg,transparent 25%,black 79%);
-  background:radial-gradient(var(--grid) 1.4px,transparent 1.6px) center/13px 13px
+@media(max-width:860px){
+  .chapter{grid-template-columns:100%;gap:36px;padding-block:52px 64px}
+  .chapter-intro{display:flex;align-items:center;justify-content:space-between}
+  .sculpture{width:40%;max-width:245px;margin:-20px -1% -16px 0}
+  .chapter h2{font-size:clamp(40px,7.8vw,66px)}
+  .chapter .years{font-size:13px;gap:10px}
+  .milestone p{max-width:64ch}
 }
-#education .history-title:before{
-  background:repeating-radial-gradient(circle at 76% 120%,transparent 0 16px,var(--grid) 16px 17px,transparent 17px 20px)
+@media(max-width:580px){
+  .chapter{gap:32px;padding-block:48px 56px}
+  .chapter h2{font-size:9.25vw;margin-top:4px}
+  .chapter .years{font-size:12px;letter-spacing:.035em;gap:8px}
+  .years .icon{width:19px}
+  .sculpture{width:42%;margin-right:-3%}
+  .milestone{padding-block:26px;grid-template-columns:44px 1fr;gap:14px}
+  .milestone .mark{width:44px;height:44px}
+  #experience .monogram{font-size:25px}
+  .milestone h3{font-size:clamp(20px,5.5vw,24px);margin:5px 0}
+  .milestone small{font-size:13px}
+  .milestone p,.results{font-size:15px;line-height:1.6;margin-top:9px}
+  .results{gap:4px 16px}
+  .results a{min-height:32px}
 }
-.history-title .drawing{top:50%;right:2.5%;width:42%;max-width:230px}
-.history-title h2{margin:0;font-size:clamp(29px,3vw,42px);letter-spacing:-.055em}
-.timespan{
-  display:inline-flex;align-items:center;gap:11px;margin-top:13px;color:var(--tone);
-  font-size:14px;font-weight:700;letter-spacing:.015em;font-variant-numeric:tabular-nums
-}
-.timespan [aria-hidden]{height:2px;width:48px;background:currentColor;position:relative}
-.timespan [aria-hidden]:before,.timespan [aria-hidden]:after{
-  content:"";position:absolute;top:-3px;border-radius:50%;height:4px;width:4px;background:var(--tint);border:2px solid
-}
-.timespan [aria-hidden]:before{left:-4px}
-.timespan [aria-hidden]:after{right:-4px;background:currentColor}
-.history .entry{
-  position:relative;isolation:isolate;grid-template-columns:var(--badge) minmax(0,1fr);
-  gap:var(--space);padding:23px var(--pad);transition:background-color .3s
-}
-.history .entry:last-child{border-radius:0 0 25px 25px}
-.history .entry:before{
-  z-index:-1;left:calc(var(--pad) + var(--badge)/2 - 1px);
-  top:calc(23px + var(--badge));height:calc(100% - var(--badge) + 2px);
-  background:linear-gradient(180deg,transparent 26%,var(--highlight) 48%,transparent 75%) 50% 100%/100% 200% no-repeat,
-    color-mix(in srgb,var(--highlight) 28%,var(--line));animation:none
-}
-.history .entry:not(:last-child):after{
-  content:"";position:absolute;bottom:0;right:var(--pad);height:1px;
-  left:calc(var(--pad) + var(--badge) + var(--space));background:var(--line)
-}
-.history .mark{width:var(--badge);height:var(--badge);border-radius:16px;box-shadow:0 5px 12px #1011140c}
-.history .entry small{color:var(--tone);display:block;font-size:13px;font-weight:750;letter-spacing:.005em}
-.history .entry h3{margin:4px 0 3px;font-size:clamp(18px,1.56vw,21px);line-height:1.26;letter-spacing:-.04em}
-.history .entry strong{font-size:15px;line-height:1.4;font-weight:600;display:block}
-.history .entry p{line-height:1.5;font-size:14px}
-.history .entry:is(:hover,:focus-within){background:color-mix(in srgb,var(--tint) 41%,var(--surface))}
-.study-links,.study-links a,.grade{display:flex;align-items:center}
-.study-links{gap:4px 18px;margin-top:12px;flex-wrap:wrap;font-weight:700;font-size:13px}
-.grade{color:var(--tone);background:color-mix(in srgb,var(--tint) 76%,var(--surface));padding:5px 10px;border-radius:7px}
-.study-links a{gap:6px;color:var(--tone);min-height:33px}
-.study-links a:hover{text-decoration:underline;text-underline-offset:3px}
-.study-links a .icon{stroke-width:2.2;transition:transform .25s}
-.study-links a:hover .icon{transform:translateX(3px)}
-
-[data-motion=on] .history .entry:before{animation:timeline 4.8s linear infinite}
-[data-motion=on] .history .entry:nth-child(3):before{animation-delay:-2.4s}
-[data-motion=on] .code-window{animation:pop-out 4.2s ease-in-out infinite}
-[data-motion=on] .code-line{stroke-dasharray:140;animation:typing 5.4s steps(16,end) infinite}
-[data-motion=on] .code-line.later{animation-delay:.65s}
-[data-motion=on] .caret{animation:cursor 1.2s steps(2) infinite}
-[data-motion=on] .mortarboard{animation:hat-lift 5s ease-in-out infinite}
-[data-motion=on] .tassel{transform-origin:72px 71px;animation:swing 3.5s ease-in-out infinite alternate}
-[data-motion=on] .history-title .shine{animation:sparkle 3.2s ease infinite}
-@keyframes timeline{from{background-position:50% 100%}to{background-position:50% 0%}}
-@keyframes pop-out{50%{transform:translate(-7px,-9px)}}
-@keyframes typing{0%,100%{stroke-dashoffset:140}48%,84%{stroke-dashoffset:0}}
-@keyframes cursor{50%{opacity:0}}
-@keyframes hat-lift{50%{transform:translateY(-10px)}}
-@keyframes swing{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
-@keyframes sparkle{50%{opacity:.27}}
-@media(min-width:761px) and (max-width:1050px){
-  .history{--pad:17px;--badge:45px;--space:13px}
-  .history-title h2{font-size:clamp(25px,2.9vw,32px)}
-  .history-title .drawing{width:43%}
-  .history .mark{border-radius:13px}
-  .timespan{font-size:12px}
-  .timespan [aria-hidden]{width:32px}
-}
-@media(max-width:760px){
-  .history{--badge:50px;row-gap:26px}
-  .history-title{min-height:clamp(112px,25vw,148px)}
-  .history-title h2{font-size:clamp(24px,7vw,34px);margin:0}
-  .history-title .drawing{width:43%;max-width:215px}
-  .timespan{margin-top:9px;font-size:13px}
-  .timespan [aria-hidden]{width:32px}
-  .history .entry{padding-block:20px}
-  .history .entry:before{top:calc(20px + var(--badge))}
-  .history .entry h3{font-size:19px}
-}
-@media(max-width:430px){
-  .history{--badge:44px;--space:12px;--pad:15px}
-  .history .entry h3{font-size:18px}
-  .history .entry strong{font-size:14px}
-  .history .mark{border-radius:12px}
-  .timespan{font-size:12px;gap:8px}
-}
-
 /* CV preview. The full-size page is fetched on demand. */
 html:has(#cv[open]){overflow:hidden}
 #cv{

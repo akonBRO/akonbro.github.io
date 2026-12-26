@@ -26,7 +26,8 @@ Open [the local preview](http://127.0.0.1:4187/). Serve the root over HTTP becau
 - The research section and `/research/` share the content in `_src/research.mjs`. The [BRAC University thesis record](https://hdl.handle.net/10361/27958) supplies the authors and dates. The comparison uses Table 5.2 on page 39 of the thesis. The heart in `research.js` is an original illustration. No patient scans are included.
 - Edit `public/icon.svg` for the header mark and favicon. Rebuild to refresh the inline header.
 - Edit `_src/scenes.mjs` and `scenes.css` for the section artwork. The hero and animation controls live in `motion.js` and `motion.css`. The site remembers the pause setting locally and respects the system reduced-motion setting.
-- The downloadable résumé is the public copy. Keep private addresses and reference contact details out of this repository.
+- The CV preview and download use the same public résumé. Keep private addresses and referees’ contact details out of this repository. When replacing `public/Md. Sabbir Akon_Resume.pdf`, run `python _src/preview.py` with PyMuPDF installed before rebuilding. It regenerates the single-page SVG and link positions from the public PDF. The regular site build only requires Node.js.
+- Edit the CV dialog and linked timelines in `_src/build.mjs`, `profile.css` and `app.js`. The animated laptop and graduation cap are in `_src/scenes.mjs`.
 
 After editing the source, rebuild and check the site. Include the generated HTML and SVG files when publishing. If retiring a slug, remove or redirect its old page and cover manually. The generator never deletes files.
 

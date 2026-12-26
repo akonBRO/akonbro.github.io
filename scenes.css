@@ -70,20 +70,6 @@
 .skill:is([open],:hover){border-color:#438ccb}
 .skill[open] .chevron{background:#2369a7;color:white}
 
-/* A merge graph for work and lined paper for the academic timeline. */
-.history:before{content:"";background:linear-gradient(90deg,#e38d4910,transparent 37%,transparent 50%,#5282b410 50%)}
-.history section{--head:24px}
-.art-experience{width:min(39%,176px);color:var(--accent)}
-.commit{stroke-dasharray:34 230;stroke-linecap:round}
-[data-motion=on] .commit{animation:merge 3.1s linear infinite}
-@keyframes merge{to{stroke-dashoffset:-264}}
-.art-education{width:min(29%,138px)}
-#education:before{content:"";position:absolute;z-index:-1;inset:-74px min(-6vw,580px - 50vw) -74px -6%;background:repeating-linear-gradient(transparent 0 31px,#417bb012 31px 32px);mask-image:linear-gradient(#000,transparent 96%)}
-[data-motion=on] .leaf{transform-origin:92px 60px;animation:page-turn 4.6s ease-in-out infinite}
-@keyframes page-turn{0%,18%{transform:scaleX(1);opacity:0}25%{opacity:1}44%{transform:scaleX(.12) skewY(-12deg)}65%{transform:scaleX(-1);opacity:1}73%,100%{transform:scaleX(-1);opacity:0}}
-#education .entry:before{animation:none;background:repeating-linear-gradient(#4584ba 0 5px,transparent 5px 11px)}
-#education .entry small{color:color-mix(in srgb,#3477e0 56%,var(--ink))}
-
 /* Clubs, honours and credentials */
 #leadership .scenery{background:linear-gradient(105deg,#a881f419,#f789571a)}
 #leadership .scenery svg{opacity:.13;height:clamp(330px,38vw,530px);min-width:860px}
@@ -157,21 +143,15 @@
 }
 @media(max-width:900px){
   .block{--head:71px}
-  .history section{--head:18px}
   .art-projects{width:31%;top:78px}
-  #education:before{inset-block:-52px;right:-5vw}
   #achievements .section-head{flex-direction:column;align-items:start}
   .art-achievements{right:2%;left:auto;width:123px;transform:translateY(-38%)}
 }
 @media(max-width:760px){
   .art-projects{top:51px;width:27%}
   .sub .art-projects{left:auto;right:0;transform:translateY(-50%);top:75px;width:37%}
-  .history:before{background:linear-gradient(#e38d4910,transparent 55%)}
-  #education:before{inset:-24px -5.555% -51px;background-color:#5282b410}
   .art-contact{max-width:345px;margin-block:5px -18px}
   .art-achievements{width:95px}
-  .art-experience{width:min(33%,126px)}
-  .art-education{width:min(29%,100px)}
   .art-leadership{width:min(32%,180px)}
   #leadership h2,#achievements h2{max-width:68%}
   .art-volunteering,.art-certs{max-width:142px}
@@ -184,7 +164,6 @@
   #projects .section-head h2{font-size:30px}
   #projects .all{font-size:14px;gap:7px}
   #projects .art-projects{left:auto;right:-4%;width:min(42%,205px);top:67px;transform:translateY(-50%)}
-  #education:before{bottom:-42px}
   .art-skills{right:0;width:40%;top:var(--head)}
   .art-achievements{top:67px;width:25%}
   .art-leadership{top:54px;width:min(37%,156px);right:0}
@@ -199,6 +178,5 @@
   .art-skills{width:34%}
   .art-leadership{top:74px}
   .art-volunteering{width:31%;right:-2%}
-  #experience .art-experience{width:33%}
   #achievements .filters button{font-size:13px;padding-inline:11px}
 }

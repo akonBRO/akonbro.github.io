@@ -1,5 +1,6 @@
 // Run from the repository root after rebuilding.
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { projects, featured } from './projects.mjs'
@@ -17,7 +18,7 @@ for (const [path, source] of html) {
   assert(!/sabbir@portfolio|open to work|projects completed|certifications earned/i.test(source),path)
   const ids = [...source.matchAll(/\sid="([^"]+)"/g)].map(m => m[1])
   assert.equal(ids.length,new Set(ids).size,'Duplicate IDs in '+path)
-  for (const [,href] of source.matchAll(/(?:href|src|data-poster)="([^"]+)"/g)) {
+  for (const [,href] of source.matchAll(/(?:href|src|data-poster|data-src)="([^"]+)"/g)) {
     const url = new URL(href,new URL(path,site))
     if (url.origin !== site.origin) continue
     const dest = decodeURIComponent(url.pathname)
@@ -31,6 +32,17 @@ for (const [path, source] of html) {
     }
   }
 }
+const cv = JSON.parse(readFileSync('_src/preview.json','utf8'))
+const document = readFileSync(join('public',cv.pdf))
+assert.equal(createHash('sha256').update(document).digest('hex'),cv.revision,'Run python _src/preview.py after replacing the public PDF')
+const home = html.get('/')
+const dialog = home.match(/<dialog id="cv"[\s\S]+?<\/dialog>/)?.[0]
+assert(dialog && dialog.includes('download=') && dialog.includes('Download CV'))
+assert(home.includes('View CV') && !home.replace(dialog,'').includes('Download CV'))
+assert.equal((home.match(/\sdownload=/g)||[]).length,1)
+assert.equal((home.match(/class="history-title"/g)||[]).length,2)
+assert(home.includes('Winner · Nextern'))
+assert(html.get('/projects/nextern/').includes('won the System Analysis and Design Project Showcase'))
 assert(html.get('/').includes('id="research"'))
 assert(html.get('/research/').includes('https://hdl.handle.net/10361/27958'))
 for(const [path,source] of html) {

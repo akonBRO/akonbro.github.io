@@ -1,0 +1,78 @@
+{
+  "pdf": "Md. Sabbir Akon_Resume.pdf",
+  "revision": "18c54cd691bb36a06991cce78438c13407ca19f1fed87c280422bea2353527f1",
+  "width": 612.0,
+  "height": 792.0,
+  "links": [
+    {
+      "label": "sabbirakonuumb@gmail.com",
+      "href": "mailto:sabbirakonuumb@gmail.com",
+      "area": [
+        21.3206,
+        8.4183,
+        20.5067,
+        1.5095
+      ]
+    },
+    {
+      "label": "linkedin.com/in/akon-sabbir",
+      "href": "https://linkedin.com/in/akon-sabbir",
+      "area": [
+        5.7196,
+        11.9404,
+        20.5067,
+        1.5095
+      ]
+    },
+    {
+      "label": "github.com/akonBRO",
+      "href": "https://github.com/akonBRO",
+      "area": [
+        28.3423,
+        11.9404,
+        15.9712,
+        1.5095
+      ]
+    },
+    {
+      "label": "akonbro.github.io",
+      "href": "https://akonbro.github.io",
+      "area": [
+        46.4296,
+        11.9404,
+        12.7199,
+        1.5095
+      ]
+    },
+    {
+      "label": "https://brighteducations.com/",
+      "href": "https://brighteducations.com/",
+      "area": [
+        5.7196,
+        57.1688,
+        22.0533,
+        1.5095
+      ]
+    },
+    {
+      "label": "nextern-virid.vercel.app",
+      "href": "https://nextern-virid.vercel.app/",
+      "area": [
+        5.7196,
+        60.8308,
+        17.1606,
+        1.3626
+      ]
+    },
+    {
+      "label": "github.com/akonBRO/Travel-Insurance-Claim-Prediction",
+      "href": "https://github.com/akonBRO/Travel-Insurance-Claim-Prediction",
+      "area": [
+        5.7196,
+        64.3389,
+        41.2936,
+        1.5095
+      ]
+    }
+  ]
+}

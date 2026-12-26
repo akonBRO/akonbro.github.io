@@ -142,6 +142,60 @@ if (modes) {
     }
   })
 }
+// The original link still opens the PDF if dialog support or JavaScript is unavailable.
+const viewer = document.getElementById('cv')
+if (viewer?.showModal) {
+  const openCV = document.querySelector('.view-cv')
+  const pages = viewer.querySelector('.cv-pages')
+  const sheet = pages.querySelector('.cv-sheet')
+  const page = sheet.querySelector('img')
+  const status = pages.querySelector('[role=status]')
+  const minus = viewer.querySelector('.cv-minus')
+  const plus = viewer.querySelector('.cv-plus')
+  const fit = viewer.querySelector('.cv-fit')
+  let scale = 1
+  function zoom(next) {
+    const x = pages.scrollLeft + pages.clientWidth / 2
+    const y = pages.scrollTop + pages.clientHeight / 2
+    const ratio = next / scale
+    sheet.style.width = (next * 100) + '%'
+    // Start zoomed pages at the left margin. Preserve reading position once panned.
+    pages.scrollLeft = pages.scrollLeft === 0 ? 0 : x * ratio - pages.clientWidth / 2
+    pages.scrollTop = pages.scrollTop === 0 ? 0 : y * ratio - pages.clientHeight / 2
+    scale = next
+    fit.textContent = Math.round(scale * 100) + '%'
+    fit.setAttribute('aria-label',fit.textContent + ', fit to width')
+    minus.disabled = scale <= 1
+    plus.disabled = scale >= 3
+  }
+  minus.onclick = () => zoom(scale - .25)
+  plus.onclick = () => zoom(scale + .25)
+  fit.onclick = () => zoom(1)
+  page.onload = () => { status.hidden = true }
+  page.onerror = () => {
+    sheet.hidden = true
+    status.textContent = 'Preview unavailable. Use Open PDF to view the document.'
+    page.removeAttribute('src')
+  }
+  openCV.onclick = event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    viewer.showModal()
+    if (!page.hasAttribute('src')) {
+      sheet.hidden = false
+      status.hidden = false
+      status.textContent = 'Loading preview…'
+      page.src = page.dataset.src
+    }
+    zoom(1)
+    pages.scrollTo(0,0)
+  }
+  viewer.querySelector('.cv-close').onclick = () => viewer.close()
+  viewer.addEventListener('click',event => {
+    if (event.target === viewer) viewer.close()
+  })
+}
+
 const copyEmail = document.querySelector('.copy-email')
 if (copyEmail && navigator.clipboard) {
   copyEmail.hidden = false

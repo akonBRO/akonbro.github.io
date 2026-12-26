@@ -89,7 +89,7 @@ header{background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:b
 .skill-examples{padding:0 23px 13px;display:flex;flex-wrap:wrap;gap:0 22px;font-weight:700}
 .skill-examples a{font-size:14px;padding:10px 0}
 .skill-examples .up{color:var(--accent)}
-.history,.club-grid{gap:27px 5%}
+.club-grid{gap:27px 5%}
 .entry{display:grid;grid-template-columns:60px 1fr;gap:18px;margin:0;padding:0 0 34px;border:none}
 .entry:before{top:58px;width:2px;height:calc(100% - 56px);left:29px;border-radius:0;background:linear-gradient(to bottom,var(--orange),var(--line));transform-origin:top}
 .entry:last-child:before,.club-grid .entry:before{display:none}
@@ -169,7 +169,7 @@ form [role=status]:empty{display:none}
 @media(max-width:1080px){
  .modes button{padding:11px 13px;font-size:14px;gap:7px}
  .modes .icon{width:23px;height:23px}
- .history,.club-grid{gap:24px}
+ .club-grid{gap:24px}
  .entry{gap:14px}
 }
 @media(max-width:900px){
@@ -195,7 +195,6 @@ form [role=status]:empty{display:none}
  [data-mode=ml]{right:-5%}
  [data-mode=robotics]{bottom:10%;left:2%}
  #projects{padding-top:38px}
- .history{gap:50px}
  .club-grid,.skill-grid{grid-template-columns:1fr;gap:14px}
  .skill summary{padding:17px 18px}
  #contact form{padding:18px}

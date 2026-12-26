@@ -53,8 +53,11 @@ a:hover,summary:hover,.theme:hover,.toggle:hover{color:var(--accent)}
 header{position:sticky;top:0;background:var(--bg);z-index:10;border-bottom:1px solid var(--line)}
 .bar{height:var(--bar);position:relative}
 .logo{display:flex;align-items:center;gap:10px;white-space:nowrap;font:800 21px/1 var(--heading);letter-spacing:-.065em}
-.logo svg{width:42px;transition:transform .35s}
-.logo:hover svg{transform:rotate(-8deg)}
+.logo svg{width:51px;overflow:visible}
+.logo .brackets{transform-origin:center;transition:transform .35s ease}
+[data-motion=on] .logo:is(:hover,:focus-visible) .brackets{transform:scaleX(1.13)}
+[data-motion=on] .logo:is(:hover,:focus-visible) .trace{animation:trace-logo .6s ease-out}
+@keyframes trace-logo{from{stroke-dasharray:0 100}to{stroke-dasharray:100 100}}
 .logo b{font-weight:550}
 h1 span{color:var(--orange)}
 nav{font-size:15px;font-weight:600;gap:clamp(18px,2.45vw,38px)}
@@ -179,14 +182,15 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px;gap:18px;flex-wrap:w
   .buttons .btn{padding:0 18px}
   nav{gap:1.9vw;font-size:14px}
   .logo{gap:6px;font-size:18px}
-  .logo svg{width:35px}
+  .logo svg{width:43px}
   .cards{gap:20px}
   .card-body{padding:18px}
   .skill-grid{grid-template-columns:1fr 1fr}
 }
 @media(min-width:901px) and (max-width:960px){
   .actions{gap:4px}
-  .actions .btn{padding-inline:14px;white-space:nowrap}
+  .actions .btn{padding-inline:11px}
+  .logo svg{width:38px}
   nav{gap:15px}
 }
 @media(max-width:900px){
@@ -258,8 +262,8 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px;gap:18px;flex-wrap:w
   .row h3{font-size:17px}
   footer span{width:100%}
 }
-@media(max-width:426px){.logo b{display:none}}
-@media(max-width:369px){.logo span{display:none}}
+@media(max-width:436px){.logo b{display:none}}
+@media(max-width:380px){.logo span{display:none}}
 @media(max-width:380px){
   .buttons .btn{font-size:13px;padding:0 11px;gap:5px}
   .social-line span{font-size:13px}

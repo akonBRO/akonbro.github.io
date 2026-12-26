@@ -23,7 +23,7 @@ export const projects = [
   project('nextern', 'Nextern', 'Web', 'Jan – Jun 2026',
     'Next.js 15|MongoDB|NextAuth.js|Tailwind CSS',
     'A campus career platform that brings job listings, interview practice and alumni mentoring together.',
-    'Students can compare their skills with job requirements, prepare a résumé and explore internships or freelance work. Employers manage recruitment while universities follow student progress. Our team built Nextern for CSE471 at BRAC University and placed second runner-up at the System Analysis and Design Project Showcase 4.0.',
+    'Students can compare their skills with job requirements, prepare a résumé and explore internships or freelance work. Employers manage recruitment while universities follow student progress. Our team built Nextern for CSE471 at BRAC University and won the System Analysis and Design Project Showcase 4.0.',
     {...live('nextern-virid.vercel.app'), ...git('nextern')}),
   project('busalert', 'BusAlert BD', 'Automation', 'Mar 2026',
     'Node.js|Playwright|SQLite|Express|Telegram Bot API|Server-Sent Events',

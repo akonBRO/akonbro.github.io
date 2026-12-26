@@ -25,7 +25,7 @@ export const clubs = [
   ['Udayan Science Club','Joint Secretary','2020 – 2022','Organised science activities and coordinated student teams.']
 ]
 export const awards = [
-  ['System Analysis and Design Project Showcase 4.0','2nd runner-up · Nextern, CSE471, BRAC University','2026','Technology'],
+  ['System Analysis and Design Project Showcase 4.0','Winner · Nextern, CSE471, BRAC University','2026','Technology'],
   ['BRAC IC6','3rd place · University Innovation Hub Program','Jul 2025','Technology'],
   ['Battle of Fall ’23','Champion · Football Club of BRAC University','Nov 2023','Football'],
   ['RS 62 Football Tournament','Champion, Player of the Match & Best Goalkeeper · Dhanshiri House, BRAC University','Mar 2023','Football'],

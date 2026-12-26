@@ -36,6 +36,8 @@ const cv = JSON.parse(readFileSync('_src/preview.json','utf8'))
 const document = readFileSync(join('public',cv.pdf))
 assert.equal(createHash('sha256').update(document).digest('hex'),cv.revision,'Run python _src/preview.py after replacing the public PDF')
 const home = html.get('/')
+assert(home.includes('<title>Md. Sabbir Akon - Portfolio</title>'))
+assert(home.includes('<meta property="og:title" content="Md. Sabbir Akon - Portfolio">'))
 const dialog = home.match(/<dialog id="cv"[\s\S]+?<\/dialog>/)?.[0]
 assert(dialog && dialog.includes('download=') && dialog.includes('Download CV'))
 assert(home.includes('View CV') && !home.replace(dialog,'').includes('Download CV'))

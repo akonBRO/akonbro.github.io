@@ -84,6 +84,7 @@ const logo = `<a class="logo" href="/#hero" aria-label="Sabbir Akon home">${sign
 
 function page(route, title, description, body) {
   const home = route === '/'
+  const pageTitle = home ? 'Md. Sabbir Akon - ' + title : title + ' · Md. Sabbir Akon'
   const directory = '.' + route
   mkdirSync(directory,{recursive:true})
   writeFileSync(directory+'index.html',`<!doctype html>
@@ -91,11 +92,11 @@ function page(route, title, description, body) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)} · Md. Sabbir Akon</title>
+<title>${esc(pageTitle)}</title>
 <meta name="description" content="${esc(description)}">
 ${route==='/research/'?citationMeta:''}
 <link rel="canonical" href="https://akonbro.github.io${route}">
-<meta property="og:title" content="${esc(title)} · Md. Sabbir Akon">
+<meta property="og:title" content="${esc(pageTitle)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:image" content="https://akonbro.github.io/public/me.jpg">
 <link rel="icon" href="${asset('public/icon.svg')}">
@@ -202,7 +203,7 @@ function form(feedback=false) {
   </form>`
 }
 
-page('/','Full-Stack Developer','Full-stack development, machine learning research and robotics by Md. Sabbir Akon, a BRAC University CSE graduate in Dhaka, Bangladesh.',`
+page('/','Portfolio','Full-stack development, machine learning research and robotics by Md. Sabbir Akon, a BRAC University CSE graduate in Dhaka, Bangladesh.',`
 <div class="wrap">
 <section id="hero">
 <div class="hero-art">

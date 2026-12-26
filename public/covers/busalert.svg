@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460">
+<linearGradient id="bg" x2=".9" y2="1"><stop stop-color="#ffdc69"/><stop offset="1" stop-color="#ff9c25"/></linearGradient><rect width="800" height="460" fill="url(#bg)"/>
+    <g fill="none" stroke="white" opacity=".28" stroke-width="14">
+    <path d="M-10 60l230 55L430-9m-230 550L450 48l405 116M35-10l141 480m355-17L825 22M-20 322l860 70M611-90 490 600"/>
+    </g>
+    <path class="route" d="M-40 321C195 465 437 341 493 301S576 114 458 80Q383 58 362 124" fill="none" stroke="#512d17" stroke-dasharray="13 14" stroke-width="5"/>
+    <g class="coach" transform="translate(524 100) rotate(-8 100 110)">
+    <rect fill="#462209" opacity=".25" x="-18" y="211" rx="35" width="260" height="35"/>
+    <path stroke="#202332" stroke-width="29" stroke-linecap="round" d="M40 187v35m140 0v-35"/>
+    <rect width="220" height="207" fill="#222735" rx="45"/>
+    <rect x="11" y="43" width="198" height="99" rx="17" fill="#a9e8ee"/>
+    <path fill="#fff" opacity=".65" d="M66 43h57l-66 99H17ZM146 43h18l-64 99H82Z"/>
+    <rect x="60" y="14" width="100" height="16" rx="8" fill="#ffbe30"/>
+    <circle cx="39" cy="174" r="15" fill="white"/><circle cx="181" cy="174" r="15" fill="white"/>
+    <path stroke="#fff" stroke-width="6" d="M80 169h60m-60 12h60"/>
+    </g><text x="54" y="256" font-size="81" font-weight="bold" letter-spacing="-3" fill="#202332" font-family="Arial,sans-serif">BusAlert BD</text></svg>

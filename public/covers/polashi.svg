@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460">
+<linearGradient id="bg" x2=".9" y2="1"><stop stop-color="#200e18"/><stop offset="1" stop-color="#892b30"/></linearGradient><rect width="800" height="460" fill="url(#bg)"/>
+    <g stroke="#ffca76" fill="none" opacity=".3"><circle cx="605" cy="218" r="100"/><circle cx="605" cy="218" r="118"/><circle cx="605" cy="218" r="136"/><circle cx="605" cy="218" r="154"/><circle cx="605" cy="218" r="172"/><circle cx="605" cy="218" r="190"/><circle cx="605" cy="218" r="208"/><circle cx="605" cy="218" r="226"/><circle cx="605" cy="218" r="244"/><circle cx="605" cy="218" r="262"/><circle cx="605" cy="218" r="280"/><circle cx="605" cy="218" r="298"/><circle cx="605" cy="218" r="316"/><circle cx="605" cy="218" r="334"/></g>
+    <g class="playing-card" style="--angle:24deg"><g transform="translate(508 84) rotate(-24 80 255)">
+    <rect width="176" height="267" rx="14" fill="#351822" stroke="#edc88d" stroke-width="4"/>
+    <rect x="12" y="12" width="152" height="243" fill="none" stroke="#edc88d"/>
+    <path fill="#ffda93" d="M31 97l35 26 22-43 22 43 35-26-21 66H52Zm22 74h70v9H53Z"/></g></g><g class="playing-card" style="--angle:2deg"><g transform="translate(508 84) rotate(-2 80 255)">
+    <rect width="176" height="267" rx="14" fill="#c07a49" stroke="#edc88d" stroke-width="4"/>
+    <rect x="12" y="12" width="152" height="243" fill="none" stroke="#edc88d"/>
+    <path fill="#ffda93" d="M31 97l35 26 22-43 22 43 35-26-21 66H52Zm22 74h70v9H53Z"/></g></g><g class="playing-card" style="--angle:-20deg"><g transform="translate(508 84) rotate(20 80 255)">
+    <rect width="176" height="267" rx="14" fill="#591620" stroke="#edc88d" stroke-width="4"/>
+    <rect x="12" y="12" width="152" height="243" fill="none" stroke="#edc88d"/>
+    <path fill="#ffda93" d="M31 97l35 26 22-43 22 43 35-26-21 66H52Zm22 74h70v9H53Z"/></g></g>
+    <text x="62" y="237" font-size="103" font-weight="bold" letter-spacing="-3" fill="#ffdfa6" font-family="Arial,sans-serif">Polashi</text><text x="70" y="293" font-size="34" font-weight="bold" letter-spacing="-3" fill="#ffdfa6" font-family="Arial,sans-serif">O N L I N E</text></svg>

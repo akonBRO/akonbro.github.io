@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460">
+<linearGradient id="bg" x2=".9" y2="1"><stop stop-color="#0d1722"/><stop offset="1" stop-color="#a44508"/></linearGradient><rect width="800" height="460" fill="url(#bg)"/><g fill="none" stroke="white">
+  <circle cx="643" cy="230" r="140" opacity=".22"/><circle cx="643" cy="230" r="142" opacity=".22"/><circle cx="643" cy="230" r="148" opacity=".22"/><circle cx="643" cy="230" r="158" opacity=".22"/><circle cx="643" cy="230" r="172" opacity=".22"/><circle cx="643" cy="230" r="190" opacity=".22"/><circle cx="643" cy="230" r="212" opacity=".22"/><circle cx="643" cy="230" r="238" opacity=".22"/><circle cx="643" cy="230" r="268" opacity=".22"/><circle cx="643" cy="230" r="302" opacity=".22"/><circle cx="643" cy="230" r="340" opacity=".22"/><circle cx="643" cy="230" r="382" opacity=".22"/>
+  <path transform="translate(643 230) rotate(-10)" d="M25-100-72 14h65l-19 90L75-19H7Z" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="50" y="254" font-size="80" font-weight="bold" letter-spacing="-3" fill="white" font-family="Arial,sans-serif">Electromber</text></svg>

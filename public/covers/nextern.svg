@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460">
+<linearGradient id="bg" x2=".9" y2="1"><stop stop-color="#1e105b"/><stop offset="1" stop-color="#7547ff"/></linearGradient><rect width="800" height="460" fill="url(#bg)"/>
+    <linearGradient id="p" x2=".9" y2="1"><stop stop-color="#cdbbff"/><stop offset="1" stop-color="#6542fb"/></linearGradient><linearGradient id="q" x2=".9" y2="1"><stop stop-color="#7b59ff"/><stop offset="1" stop-color="#241471"/></linearGradient>
+    <g style="--i:0" class="step" transform="translate(260 530)">
+      <path fill="url(#q)" d="M0 0l115-46v334L0 315Z"/>
+      <path fill="url(#p)" d="M0 0l-88-50v300l88 65Z"/>
+      <path fill="#d7ceff" d="M0 0l-88-50L27-96l88 50Z"/>
+      </g><g style="--i:1" class="step" transform="translate(363 466)">
+      <path fill="url(#q)" d="M0 0l115-46v334L0 315Z"/>
+      <path fill="url(#p)" d="M0 0l-88-50v300l88 65Z"/>
+      <path fill="#d7ceff" d="M0 0l-88-50L27-96l88 50Z"/>
+      </g><g style="--i:2" class="step" transform="translate(466 402)">
+      <path fill="url(#q)" d="M0 0l115-46v334L0 315Z"/>
+      <path fill="url(#p)" d="M0 0l-88-50v300l88 65Z"/>
+      <path fill="#d7ceff" d="M0 0l-88-50L27-96l88 50Z"/>
+      </g><g style="--i:3" class="step" transform="translate(569 338)">
+      <path fill="url(#q)" d="M0 0l115-46v334L0 315Z"/>
+      <path fill="url(#p)" d="M0 0l-88-50v300l88 65Z"/>
+      <path fill="#d7ceff" d="M0 0l-88-50L27-96l88 50Z"/>
+      </g><g style="--i:4" class="step" transform="translate(672 274)">
+      <path fill="url(#q)" d="M0 0l115-46v334L0 315Z"/>
+      <path fill="url(#p)" d="M0 0l-88-50v300l88 65Z"/>
+      <path fill="#d7ceff" d="M0 0l-88-50L27-96l88 50Z"/>
+      </g><g style="--i:5" class="step" transform="translate(775 210)">
+      <path fill="url(#q)" d="M0 0l115-46v334L0 315Z"/>
+      <path fill="url(#p)" d="M0 0l-88-50v300l88 65Z"/>
+      <path fill="#d7ceff" d="M0 0l-88-50L27-96l88 50Z"/>
+      </g><g style="--i:6" class="step" transform="translate(878 146)">
+      <path fill="url(#q)" d="M0 0l115-46v334L0 315Z"/>
+      <path fill="url(#p)" d="M0 0l-88-50v300l88 65Z"/>
+      <path fill="#d7ceff" d="M0 0l-88-50L27-96l88 50Z"/>
+      </g>
+    <g fill="none" stroke="white" opacity=".18"><path d="M330 0l-520 285"/><path d="M405 0l-520 285"/><path d="M480 0l-520 285"/><path d="M555 0l-520 285"/><path d="M630 0l-520 285"/><path d="M705 0l-520 285"/></g>
+    <path fill="white" d="M78 247v-73h19l37 44v-44h20v73h-20l-36-43v43Z"/>
+    <path class="launch" fill="#c4ff56" d="M128 148h52v52l-15-15v-22h-22Z"/>
+    <text x="182" y="246" font-size="91" font-weight="bold" letter-spacing="-3" fill="white" font-family="Arial,sans-serif">Nextern</text></svg>

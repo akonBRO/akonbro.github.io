@@ -1,187 +1,195 @@
-(function () {
-  const data = window.SITE_DATA;
-  if (!data) return;
-
-  const $ = (sel, root = document) => root.querySelector(sel);
-
-  const esc = (s) =>
-    String(s ?? "").replace(/[&<>"']/g, (c) => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;",
-    }[c]));
-
-  // Simple reveal for dynamically injected elements
-  const dynObs = new IntersectionObserver(
-    (entries) => entries.forEach((e) => {
-      if (e.isIntersecting) {
-        e.target.classList.add("up");
-        dynObs.unobserve(e.target);
-      }
-    }),
-    { threshold: 0.08 }
-  );
-  function observeNewReveals(root = document) {
-    root.querySelectorAll(".reveal:not(.up)").forEach((el) => dynObs.observe(el));
+const clock = document.querySelector('.clock')
+if (clock) {
+  const formatter = new Intl.DateTimeFormat('en-US', {timeZone:'Asia/Dhaka',hour:'numeric',minute:'2-digit'})
+  function showTime() {
+    const now = new Date()
+    clock.dateTime = now.toISOString()
+    clock.textContent = formatter.format(now)
+    setTimeout(showTime, 60000 - now.getTime() % 60000)
   }
+  showTime()
+}
 
-  // ---------- Skills ----------
-  const skillsHost = $("#skillsGrid");
-  if (skillsHost && Array.isArray(data.skills)) {
-    skillsHost.innerHTML = data.skills.map((s, i) => `
-      <div class="skill-card reveal reveal-delay-${Math.min(4, i + 1)}">
-        <div class="skill-card-icon">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 010 20M2 12h20"/></svg>
-        </div>
-        <div class="skill-cat">${esc(s.category)}</div>
-        <div class="skill-tags">
-          ${(s.tags || []).map(t => `<span class="stag">${esc(t)}</span>`).join("")}
-        </div>
-      </div>
-    `).join("");
+const root = document.documentElement
+const theme = document.querySelector('.theme')
+const toggle = document.querySelector('.toggle')
+const menu = document.querySelector('nav')
+const more = menu.querySelector('details')
+function setTheme(dark) {
+  root.dataset.theme = dark ? 'dark' : 'light'
+  theme.setAttribute('aria-pressed', dark)
+}
+setTheme(root.dataset.theme === 'dark')
+theme.onclick = () => {
+  const apply = () => {
+    setTheme(root.dataset.theme !== 'dark')
+    try { localStorage.setItem('theme', root.dataset.theme) } catch {}
   }
+  if (!document.startViewTransition || root.dataset.motion !== 'on') return apply()
+  const rect = theme.getBoundingClientRect()
+  root.style.setProperty('--origin',`${rect.left+rect.width/2}px ${rect.top+rect.height/2}px`)
+  document.startViewTransition(apply)
+}
 
-  // ---------- Featured projects (homepage) ----------
-  const featuredHost = $("#featuredProjectsGrid");
-  if (featuredHost && Array.isArray(data.projects)) {
-    const featured = data.projects.slice(0, 6);
-    const catClass = (c) => ({
-      ml: "cat-ml",
-      web: "cat-web",
-      robotics: "cat-robotics",
-      other: "cat-other",
-    }[c] || "cat-other");
-
-    featuredHost.innerHTML = featured.map((p, i) => `
-      <div class="proj-card reveal reveal-delay-${Math.min(4, i + 1)}">
-        <div class="proj-cat-badge ${catClass(p.category)}">${esc(p.categoryLabel || p.category || "Project")}</div>
-        <div class="proj-title">${esc(p.title)}</div>
-        <div class="proj-desc">${esc((p.bullets && p.bullets[0]) || p.description || "Details on the projects page.")}</div>
-        <div class="proj-stack">
-          ${(p.stack || []).slice(0, 5).map(t => `<span class="proj-tag">${esc(t)}</span>`).join("")}
-        </div>
-        <div class="proj-links">
-          ${(p.links || []).slice(0, 2).map(l => `
-            <a class="proj-link" href="${esc(l.href)}" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24"><path d="M14 3h7v7"></path><path d="M10 14L21 3"></path><path d="M21 14v7h-7"></path><path d="M3 10V3h7"></path><path d="M3 21h7"></path></svg>
-              ${esc(l.label || "Link")}
-            </a>
-          `).join("")}
-        </div>
-      </div>
-    `).join("");
+function setMenu(open) {
+  toggle.setAttribute('aria-expanded', open)
+  menu.classList.toggle('open', open)
+  if (!open) more.open = false
+}
+toggle.onclick = () => {
+  setMenu(!menu.classList.contains('open'))
+  if (menu.classList.contains('open')) menu.querySelector('a').focus()
+}
+document.addEventListener('click', e => {
+  if (!more.contains(e.target)) more.open = false
+  if (e.target.closest('a') || !e.target.closest('header')) setMenu(false)
+})
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return
+  if (more.open) {
+    more.open = false
+    more.querySelector('summary').focus()
+  } else if (menu.classList.contains('open')) {
+    setMenu(false)
+    toggle.focus()
   }
-
-  // ---------- Experience ----------
-  const expHost = $("#experienceTimeline");
-  if (expHost && Array.isArray(data.experience)) {
-    expHost.innerHTML = data.experience.map((e, i) => `
-      <div class="tl-item reveal reveal-delay-${Math.min(4, i + 1)}">
-        <div class="tl-period">${esc(e.period)}</div>
-        <div class="tl-role">${esc(e.title)}</div>
-        <div class="tl-org">${esc(e.org)}</div>
-        <ul class="tl-bullets">
-          ${(e.bullets || []).map(b => `<li>${esc(b)}</li>`).join("")}
-        </ul>
-      </div>
-    `).join("");
+})
+document.querySelector('header').addEventListener('focusout', e => {
+  if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setMenu(false)
+})
+const sections = [...document.querySelectorAll('section[id]')]
+const navLinks = [...menu.querySelectorAll('a')]
+let activeSection
+function highlight() {
+  const current = sections.findLast(s =>
+    !(s.id === 'education' && innerWidth > 760) && s.getBoundingClientRect().top <= 145)
+  const target = location.pathname.startsWith('/projects/') ? 'projects' : location.pathname.startsWith('/research/') ? 'research' : current?.id
+  if (activeSection === target) return
+  activeSection = target
+  for (const link of navLinks) {
+    if (link.hash === '#' + target) link.setAttribute('aria-current','location')
+    else link.removeAttribute('aria-current')
   }
+}
+highlight()
+if (sections.length) window.addEventListener('scroll', highlight, {passive:true})
 
-  // ---------- Education ----------
-  const eduHost = $("#educationList");
-  if (eduHost && Array.isArray(data.education)) {
-    eduHost.innerHTML = data.education.map((ed, i) => `
-      <div class="edu-card reveal reveal-delay-${Math.min(4, i + 1)}">
-        <div class="edu-year">${esc(ed.year)}</div>
-        <div class="edu-degree">${esc(ed.degree)}</div>
-        <div class="edu-school">${esc(ed.school)}</div>
-        ${ed.note ? `<div class="edu-note">${esc(ed.note)}</div>` : ""}
-      </div>
-    `).join("");
+for (const area of document.querySelectorAll('.filterable')) {
+  const search = area.querySelector('input')
+  const buttons = area.querySelectorAll('.filters button')
+  const items = area.querySelectorAll('[data-category]')
+  const empty = area.querySelector('.empty')
+  const params = new URLSearchParams(location.search)
+  const saved = history.state?.projectFilter
+  const tool = search && params.get('tool')
+  if (tool) search.value = tool
+  const initial = search && (saved?.category || params.get('area'))
+  let category = [...buttons].some(b => b.textContent === initial) ? initial : 'All'
+  buttons.forEach(b => b.setAttribute('aria-pressed', b.textContent === category))
+  if (search && saved) search.value = saved.query
+  function update() {
+    area.dataset.filter = category
+    const query = search?.value.toLowerCase().trim()
+    let count = 0
+    for (const item of items) {
+      const matches = category === 'All' || category === item.dataset.category
+      const found = tool && query === tool.toLowerCase()
+        ? item.dataset.tools.split('|').includes(tool)
+        : !query || item.dataset.search.includes(query)
+      item.hidden = !matches || !found
+      if (!item.hidden) count++
+    }
+    if (empty) empty.hidden = count > 0
   }
-
-  // ---------- Leadership ----------
-  const leadHost = $("#leadershipGrid");
-  if (leadHost && Array.isArray(data.leadership)) {
-    leadHost.innerHTML = data.leadership.map((l, i) => `
-      <div class="lead-card reveal reveal-delay-${Math.min(4, i + 1)}">
-        <div class="lead-org">${esc(l.org)}</div>
-        ${(l.roles || []).map(r => `
-          <div class="lead-role-row">
-            <div class="lead-role-title">${esc(r.title)}</div>
-            <div class="lead-role-period">${esc(r.period)}</div>
-          </div>
-        `).join("")}
-        ${Array.isArray(l.bullets) && l.bullets.length ? `
-          <ul class="lead-bullets">
-            ${l.bullets.map(b => `<li>${esc(b)}</li>`).join("")}
-          </ul>
-        ` : ""}
-      </div>
-    `).join("");
+  for (const button of buttons) button.onclick = () => {
+    category = button.textContent
+    buttons.forEach(b => b.setAttribute('aria-pressed', b === button))
+    update()
   }
+  search?.addEventListener('input', update)
+  update()
+  if (search) area.addEventListener('click', e => {
+    if (!e.target.closest('.project')) return
+    history.replaceState({projectFilter:{category,query:search.value}}, '')
+  })
+  window.addEventListener('pageshow',update)
+}
 
-  // ---------- Achievements ----------
-  const achHost = $("#achievementsGrid");
-  if (achHost && Array.isArray(data.achievements)) {
-    const toCat = (c) => String(c || "").toLowerCase();
-    achHost.innerHTML = data.achievements.map((a, i) => `
-      <div class="ach-card reveal reveal-delay-${Math.min(4, i + 1)}" data-cat="${esc(toCat(a.category))}">
-        <div class="ach-icon ${esc(toCat(a.category) === "sports" ? "sports" : "tech")}">
-          <svg viewBox="0 0 24 24"><path d="M8 21h8"></path><path d="M12 17v4"></path><path d="M7 4h10"></path><path d="M17 4v4a5 5 0 01-10 0V4"></path></svg>
-        </div>
-        <div class="ach-title">${esc(a.title)}</div>
-        ${a.issuer ? `<div class="ach-issuer">${esc(a.issuer)}</div>` : ""}
-        ${a.date ? `<div class="ach-date">${esc(a.date)}</div>` : ""}
-      </div>
-    `).join("");
-
-    // Fix: class "data-cat" isn't needed; keep actual .ach-card selector used by filterAch.
-    // (We'll ensure the injected cards match existing filterAch function.)
-    achHost.querySelectorAll(".ach-card").forEach(card => {
-      if (!card.dataset.cat) card.dataset.cat = "tech";
-    });
+const modes = document.querySelector('.modes')
+if (modes) {
+  const focus = document.getElementById('focus')
+  const role = focus.querySelector('.role')
+  const description = focus.querySelector('p')
+  const action = document.querySelector('.buttons a')
+  const profiles = {
+    web:[role.textContent,description.innerHTML,'#projects','View projects'],
+    ml:['Machine Learning','I work with <strong>3D neural networks</strong> for medical imaging and experiment with clustering algorithms. My undergraduate thesis focused on coronary artery blockage.','/projects/?area=ML%20%2F%20AI','ML projects'],
+    robotics:['Robotics Builder','I build machines that sense their surroundings, from a <strong>river cleaning robot</strong> that collects floating debris to a line follower that navigates sharp turns.','/projects/?area=Robotics','Robotics work']
   }
-
-  // ---------- Certifications ----------
-  const certHost = $("#certsGrid");
-  if (certHost && Array.isArray(data.certifications)) {
-    certHost.innerHTML = data.certifications.map((c, i) => `
-      <div class="cert-card reveal reveal-delay-${Math.min(4, i + 1)}">
-        <div class="cert-issuer">${esc(c.issuer)}</div>
-        <div class="cert-title">${esc(c.title)}</div>
-        <div class="cert-footer">
-          <div class="cert-date">${esc(c.date || "")}</div>
-          ${c.link ? `
-            <a class="cert-link" href="${esc(c.link)}" target="_blank" rel="noopener">
-              View
-              <svg viewBox="0 0 24 24"><path d="M14 3h7v7"></path><path d="M10 14L21 3"></path><path d="M21 14v7h-7"></path><path d="M3 10V3h7"></path></svg>
-            </a>
-          ` : ""}
-        </div>
-      </div>
-    `).join("");
+  modes.addEventListener('click',event=>{
+    const button = event.target.closest('button')
+    if (!button || button.getAttribute('aria-pressed') === 'true') return
+    const id = button.dataset.mode
+    const [title,copy,url,label] = profiles[id]
+    for (const control of modes.children) control.setAttribute('aria-pressed',control===button)
+    role.textContent = title
+    description.innerHTML = copy
+    action.href = url
+    action.firstChild.textContent = label + ' '
+    root.dataset.focus = id
+    if (root.dataset.motion === 'on') {
+      focus.animate([{opacity:.3,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:380,easing:'ease-out'})
+    }
+  })
+}
+const copyEmail = document.querySelector('.copy-email')
+if (copyEmail && navigator.clipboard) {
+  copyEmail.hidden = false
+  let reset
+  copyEmail.onclick = async () => {
+    const status = copyEmail.nextElementSibling
+    try {
+      await navigator.clipboard.writeText(copyEmail.previousElementSibling.textContent)
+      status.textContent = 'Email address copied'
+      copyEmail.classList.add('done')
+    } catch {
+      status.textContent = 'Select the email address to copy it.'
+      status.classList.remove('sr')
+    }
+    clearTimeout(reset)
+    reset = setTimeout(()=>{
+      status.textContent = ''
+      status.classList.add('sr')
+      copyEmail.classList.remove('done')
+    },2500)
   }
+}
 
-  // ---------- Volunteering ----------
-  const volHost = $("#volGrid");
-  if (volHost && Array.isArray(data.volunteering)) {
-    volHost.innerHTML = data.volunteering.map((v, i) => `
-      <div class="vol-card reveal reveal-delay-${Math.min(4, i + 1)}">
-        <div class="vol-icon">
-          <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-16 0 8 8 0 0116 0z"></path><path d="M12 6v6l4 2"></path></svg>
-        </div>
-        <div>
-          <div class="vol-org">${esc(v.org)}</div>
-          <div class="vol-role">${esc(v.role)}</div>
-          <div class="vol-period">${esc(v.period)}</div>
-        </div>
-      </div>
-    `).join("");
+document.querySelector('form')?.addEventListener('submit',async e => {
+  e.preventDefault()
+  const form = e.currentTarget
+  const status = form.querySelector('[role=status]')
+  const button = form.querySelector('button')
+  if (!form.message.value.trim()) {
+    status.textContent = 'Please write a message.'
+    form.message.focus()
+    return
   }
-
-  // Observe dynamically created reveal nodes
-  observeNewReveals(document);
-})();
+  button.disabled = true
+  status.textContent = 'Sending…'
+  const controller = new AbortController()
+  const timer = setTimeout(()=>controller.abort(),15000)
+  try {
+    const response = await fetch(form.action, {
+      method:'POST', body:new FormData(form), headers:{Accept:'application/json'}, signal:controller.signal
+    })
+    if (!response.ok) throw Error('Submission failed')
+    status.textContent = 'Thanks! Your message has been sent.'
+    form.reset()
+  } catch {
+    status.textContent = 'Couldn’t confirm delivery. Try again or email sabbirakonuumb@gmail.com.'
+  } finally {
+    clearTimeout(timer)
+    button.disabled = false
+  }
+})

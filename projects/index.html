@@ -1,542 +1,381 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
-  <title>Projects — Md. Sabbir Akon</title>
-  <link href="https://fonts.googleapis.com" rel="preconnect"/>
-  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,600;12..96,700;12..96,800&amp;family=JetBrains+Mono:wght@300;400;500&amp;family=Instrument+Sans:wght@300;400;500&amp;display=swap" rel="stylesheet"/>
-  <style>
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-    :root{
-      --bg:#060b18;--surface:#0b1228;--surface2:#101a36;
-      --border:rgba(255,255,255,0.055);--border-hover:rgba(60,255,160,0.2);
-      --accent:#3cffa0;--accent-dim:rgba(60,255,160,0.08);
-      --accent2:#38bdf8;--accent2-dim:rgba(56,189,248,0.08);
-      --amber:#fbbf24;
-      --text:#dce9f8;--muted:#4e6580;--muted2:#8ba3be;
-      --hf:'Bricolage Grotesque',sans-serif;
-      --mf:'JetBrains Mono',monospace;
-      --bf:'Instrument Sans',sans-serif;
-      --r4:4px;--r8:8px;--r12:12px;
-    }
-    html{scroll-behavior:smooth;}
-    body{background:var(--bg);color:var(--text);font-family:var(--bf);font-weight:400;line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}
-    a{color:inherit;text-decoration:none;}
-    button{font:inherit;cursor:pointer;border:none;background:none;}
-    
-    #progress-bar{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:1000;width:0%;}
-    
-    /* Cursor (desktop only) */
-    .cur-dot, .cur-ring { display: none; }
-    @media (pointer: fine) {
-      .cur-dot{display:block;width:6px;height:6px;background:var(--accent);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .1s;}
-      .cur-ring{display:block;width:32px;height:32px;border:1px solid rgba(60,255,160,.35);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform .4s cubic-bezier(.23,1,.32,1);}
-      body:has(a:hover) .cur-ring, body:has(button:hover) .cur-ring { width:48px;height:48px;border-color:rgba(60,255,160,.6); }
-    }
-    
-    nav{position:fixed;top:0;inset-inline:0;z-index:200;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);background:rgba(6,11,24,0.7);border-bottom:1px solid var(--border);padding:0 3rem;display:flex;align-items:center;justify-content:space-between;height:62px;}
-    .nav-logo{font-family:var(--mf);font-size:.82rem;color:var(--accent);letter-spacing:.05em;}
-    .nav-logo span{color:var(--muted2);}
-    .nav-links{display:flex;gap:2rem;align-items:center;}
-    .nav-links a{font-family:var(--mf);font-size:.73rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2);transition:color .2s;}
-    .nav-links a:hover{color:var(--accent);}
-    .nav-back{padding:.45rem 1.1rem;border:1px solid var(--border);border-radius:var(--r4);display:flex;align-items:center;gap:.4rem;}
-    .nav-back:hover{border-color:var(--accent);color:var(--accent)!important;}
-    .nav-back svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
-    /* ===== Modern hamburger + mobile sheet ===== */
-.hamburger{
-  display:none;
-  width:44px;height:44px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background: rgba(11,18,40,.45);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 0 0 1px rgba(60,255,160,.04), 0 18px 40px rgba(0,0,0,.35);
-  align-items:center;justify-content:center;
-  cursor:pointer;
-  position: relative;
-  transition: border-color .2s, transform .2s, background .2s;
-}
-.hamburger:hover{
-  border-color: var(--border-hover);
-  background: rgba(16,26,54,.55);
-  transform: translateY(-1px);
-}
-.hamburger:active{ transform: translateY(0) scale(.98); }
-.hamburger:focus-visible{
-  outline: none;
-  box-shadow: 0 0 0 4px rgba(60,255,160,.10), 0 0 0 1px rgba(60,255,160,.25);
-}
-.hamburger span{
-  position:absolute;
-  width: 18px;
-  height: 2px;
-  border-radius: 999px;
-  background: rgba(220,233,248,.92);
-  transition: transform .25s ease, top .25s ease, opacity .2s ease, width .25s ease;
-}
-.hamburger span:nth-child(1){ top: 16px; }
-.hamburger span:nth-child(2){ top: 21px; width: 14px; opacity: .85; }
-.hamburger span:nth-child(3){ top: 26px; }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All projects · Md. Sabbir Akon</title>
+<meta name="description" content="Browse projects by area, technology or title.">
 
-.hamburger.is-open span:nth-child(1){ top: 21px; transform: rotate(45deg); }
-.hamburger.is-open span:nth-child(2){ opacity: 0; width: 0; }
-.hamburger.is-open span:nth-child(3){ top: 21px; transform: rotate(-45deg); }
+<link rel="canonical" href="https://akonbro.github.io/projects/">
+<meta property="og:title" content="All projects · Md. Sabbir Akon">
+<meta property="og:description" content="Browse projects by area, technology or title.">
+<meta property="og:image" content="https://akonbro.github.io/public/me.jpg">
+<link rel="icon" href="/public/icon.svg">
+<link rel="preload" href="/public/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 
-@media (max-width: 900px){
-  .hamburger{ display:flex; }
-}
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/motion.css">
+<script type="module" src="/motion.js"></script>
+<script src="/app.js" defer></script>
+<link rel="stylesheet" href="/scenes.css">
 
-/* overlay */
-.mobile-nav{
-  position: fixed;
-  inset: 0;
-  z-index: 250;
-  display: none;
-  padding: 12px;
-  background: rgba(6,11,24,.62);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-}
-.mobile-nav.open{ display:flex; align-items:flex-start; justify-content:center; }
-.mobile-nav[aria-hidden="true"]{ display:none; }
-
-/* sheet */
-.mobile-sheet{
-  width: min(560px, 100%);
-  border-radius: 18px;
-  border: 1px solid var(--border);
-  background: linear-gradient(180deg, rgba(11,18,40,.96), rgba(11,18,40,.90));
-  box-shadow: 0 32px 90px rgba(0,0,0,.65);
-  overflow: hidden;
-  transform: translateY(-14px) scale(.985);
-  opacity: 0;
-  transition: transform .25s ease, opacity .25s ease;
-}
-.mobile-nav.open .mobile-sheet{
-  transform: translateY(0) scale(1);
-  opacity: 1;
-}
-
-.mobile-head{
-  display:flex;
-  align-items:center;
-  justify-content: space-between;
-  padding: 14px 14px 10px;
-  border-bottom: 1px solid var(--border);
-  background: rgba(16,26,54,.45);
-}
-.mobile-brand{
-  font-family: var(--mf);
-  font-size: .82rem;
-  letter-spacing: .05em;
-  color: var(--accent);
-}
-.mobile-brand span{ color: var(--muted2); }
-
-.mobile-close{
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background: rgba(11,18,40,.55);
-  color: var(--text);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size: 18px;
-  transition: border-color .2s, transform .2s, background .2s;
-}
-.mobile-close:hover{
-  border-color: var(--border-hover);
-  background: rgba(16,26,54,.7);
-  transform: translateY(-1px);
-}
-.mobile-close:active{ transform: translateY(0) scale(.98); }
-
-.mobile-links{
-  padding: 12px;
-  display:flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.mobile-links a{
-  display:flex;
-  align-items:center;
-  justify-content: space-between;
-  padding: 14px 14px;
-  border-radius: 14px;
-  border: 1px solid transparent;
-  background: rgba(255,255,255,.03);
-  color: var(--muted2);
-  font-family: var(--mf);
-  font-size: .9rem;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  transition: border-color .2s, color .2s, background .2s, transform .2s;
-}
-.mobile-links a:hover{
-  border-color: var(--border-hover);
-  color: var(--accent);
-  background: rgba(60,255,160,.07);
-  transform: translateY(-1px);
-}
-.mobile-links a::after{
-  content:"";
-  width: 10px;height: 10px;
-  border-right: 2px solid currentColor;
-  border-top: 2px solid currentColor;
-  transform: rotate(45deg);
-  opacity: .75;
-}
-
-/* optional CTA look */
-.mobile-links .mobile-cta{
-  border-color: rgba(60,255,160,.22);
-  background: rgba(60,255,160,.07);
-  color: var(--accent);
-}
-
-/* prevent scroll when menu open */
-body.menu-open{ overflow: hidden; }
-    
-    body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");opacity:.5;}
-    
-    .page-header{padding:8rem 3rem 3rem;max-width:1080px;margin:0 auto;}
-    .page-eyebrow{font-family:var(--mf);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:.75rem;display:flex;align-items:center;gap:.5rem;}
-    .page-eyebrow::before{content:'';width:18px;height:1px;background:var(--accent);}
-    .page-title{font-family:var(--hf);font-size:clamp(2.5rem,5vw,4.5rem);font-weight:800;letter-spacing:-.03em;line-height:1.08;margin-bottom:.75rem;}
-    .page-title .stroke{color:transparent;-webkit-text-stroke:1.5px var(--accent);}
-    .page-sub{color:var(--muted2);font-size:1rem;max-width:520px;}
-    
-    .filter-bar{padding:0 3rem;max-width:1080px;margin:2rem auto;display:flex;gap:.5rem;flex-wrap:wrap;}
-    .filter-btn{font-family:var(--mf);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:.5rem 1.15rem;border-radius:var(--r4);border:1px solid var(--border);color:var(--muted2);cursor:pointer;transition:.2s;background:transparent;display:flex;align-items:center;gap:.4rem;}
-    .filter-btn:hover,.filter-btn.active{border-color:var(--accent);color:var(--accent);background:var(--accent-dim);}
-    .filter-btn.f-ml.active{border-color:var(--accent2);color:var(--accent2);background:var(--accent2-dim);}
-    .filter-btn.f-robotics.active{border-color:var(--amber);color:var(--amber);background:rgba(251,191,36,.08);}
-    .filter-btn.f-other.active{border-color:var(--muted2);color:var(--muted2);background:rgba(139,163,190,.08);}
-    .fcount{font-size:.65rem;background:rgba(255,255,255,.06);border-radius:20px;padding:.1rem .45rem;}
-    
-    .projects-section{padding:0 3rem 6rem;max-width:1080px;margin:0 auto;}
-    .cat-label{font-family:var(--mf);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:2.5rem 0 1.25rem;display:flex;align-items:center;gap:.75rem;}
-    .cat-label::after{content:'';flex:1;height:1px;background:var(--border);}
-    .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;}
-    .proj-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r12);padding:1.75rem;transition:border-color .25s,transform .3s;display:flex;flex-direction:column;position:relative;overflow:hidden;}
-    .proj-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent 60%,var(--accent-dim));opacity:0;transition:opacity .3s;}
-    .proj-card:hover{border-color:var(--border-hover);transform:translateY(-4px);}
-    .proj-card:hover::before{opacity:1;}
-    .proj-card.ml:hover{border-color:rgba(56,189,248,.25);}
-    .proj-card.ml::before{background:linear-gradient(135deg,transparent 60%,var(--accent2-dim));}
-    .proj-card.robotics:hover{border-color:rgba(251,191,36,.25);}
-    .proj-cat-badge{display:inline-flex;align-items:center;gap:.35rem;font-family:var(--mf);font-size:.63rem;letter-spacing:.1em;text-transform:uppercase;padding:.25rem .65rem;border-radius:2px;margin-bottom:1.1rem;width:fit-content;}
-    .cat-ml{background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.2);color:var(--accent2);}
-    .cat-web{background:rgba(60,255,160,.08);border:1px solid rgba(60,255,160,.18);color:var(--accent);}
-    .cat-robotics{background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.18);color:var(--amber);}
-    .cat-other{background:rgba(148,163,190,.08);border:1px solid rgba(148,163,190,.15);color:var(--muted2);}
-    .proj-title{font-family:var(--hf);font-size:1.05rem;font-weight:700;margin-bottom:.4rem;line-height:1.3;}
-    .proj-timeline{font-family:var(--mf);font-size:.67rem;color:var(--muted);margin-bottom:.75rem;}
-    .proj-desc{font-size:.84rem;color:var(--muted2);flex:1;margin-bottom:1.2rem;line-height:1.75;list-style:none;}
-    .proj-desc li{margin-bottom:.3rem;padding-left:.85rem;position:relative;}
-    .proj-desc li::before{content:'›';position:absolute;left:0;color:var(--accent);}
-    .proj-stack{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:1.25rem;}
-    .proj-tag{font-family:var(--mf);font-size:.63rem;padding:.2rem .5rem;border-radius:2px;background:rgba(255,255,255,.03);border:1px solid var(--border);color:var(--muted);}
-    .proj-links{display:flex;gap:.75rem;margin-top:auto;}
-    .proj-link{font-family:var(--mf);font-size:.72rem;letter-spacing:.06em;color:var(--accent2);display:flex;align-items:center;gap:.3rem;transition:opacity .2s;}
-    .proj-link:hover{opacity:.7;}
-    .proj-link svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
-    .back-home{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--mf);font-size:.75rem;letter-spacing:.08em;color:var(--muted2);border:1px solid var(--border);padding:.55rem 1.2rem;border-radius:var(--r4);transition:.2s;margin-top:4rem;}
-    .back-home:hover{border-color:var(--accent);color:var(--accent);}
-    .back-home svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
-    .cat-section{transition:opacity .3s;}
-    .cat-section.hidden{display:none;}
-    .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease;}
-    .reveal.up{opacity:1;transform:none;}
-    
-    footer{padding:2rem 3rem;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
-    .footer-left{font-family:var(--mf);font-size:.73rem;color:var(--muted);}
-    .footer-left span{color:var(--accent);}
-    .footer-right{font-family:var(--mf);font-size:.73rem;color:var(--muted);}
-    
-    /* Mobile responsiveness */
-    @media(max-width:900px){
-      nav{padding:0 1.5rem;}.nav-links{display:none;}.hamburger{display:flex;}
-      .page-header,.filter-bar,.projects-section{padding-inline:1.5rem;}
-      .proj-grid{grid-template-columns:1fr 1fr;}
-      footer{padding:1.5rem;flex-direction:column;gap:.5rem;text-align:center;}
-    }
-    @media(max-width:580px){
-      .proj-grid{grid-template-columns:1fr;}
-      .page-title{font-size:clamp(2rem,8vw,3rem);}
-      .filter-btn{font-size:.65rem;padding:.4rem .8rem;}
-    }
-    
-    /* Touch device optimizations */
-    @media (pointer: coarse) {
-      .proj-card:hover { transform: none; }
-    }
-    
-    /* Reduced motion */
-    @media (prefers-reduced-motion: reduce) {
-      .reveal { opacity: 1; transform: none; }
-    }
-  </style>
 </head>
 <body>
-  <div id="progress-bar"></div>
-  <div class="cur-dot" id="curDot"></div>
-  <div class="cur-ring" id="curRing"></div>
-  
-  <!-- Mobile nav sheet -->
-<div class="mobile-nav" id="mobileNav" aria-hidden="true">
-  <div class="mobile-sheet" role="dialog" aria-modal="true" aria-label="Mobile menu">
-    <div class="mobile-head">
-      <div class="mobile-brand"><span>//</span> sabbir.akon</div>
-      <button class="mobile-close" id="mobileClose" aria-label="Close menu">✕</button>
-    </div>
-
-    <div class="mobile-links">
-      <a href="../" onclick="closeMobile()">Home</a>
-      <a href="../#about" onclick="closeMobile()">About</a>
-      <a href="../#skills" onclick="closeMobile()">Skills</a>
-      <a href="../#contact" onclick="closeMobile()">Contact</a>
-      <a href="../" onclick="closeMobile()" class="mobile-cta">Back</a>
-    </div>
-  </div>
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="wrap bar">
+<a class="logo" href="/#hero" aria-label="Sabbir Akon home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="currentColor">
+  <path d="M4 17 18 3h28L36 13H21l-5 5Z" fill="#ff6025"/>
+  <path d="M44 29 28 45H2l10-10h12l5-5Z"/>
+  <path d="m4 17 8-8 32 20-8 8Z" fill="#ff6025"/>
+  <path d="m4 17 8-8 8 5-8 8Z" fill="#cb3909"/>
+</svg>
+<span>Sabbir <b>Akon</b></span></a>
+<nav id="navigation" aria-label="Main">
+<a href="/#hero">Home</a>
+<a href="/#projects">Projects</a>
+<a href="/#research">Research</a>
+<a href="/#about">About</a>
+<a href="/#experience">Experience</a>
+<details class="more"><summary>More <svg class="icon chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div><a href="/#skills">Skills</a>
+<a href="/#education">Education</a>
+<a href="/#leadership">Community &amp; clubs</a>
+<a href="/#achievements">Awards</a>
+<a href="/#certs">Credentials</a>
+<a href="/#volunteering">Volunteering</a><a href="/feedback/">Feedback</a></div></details>
+</nav>
+<div class="actions">
+<button class="motion-toggle" hidden><svg class="icon pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 7v10m6-10v10M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0"/></svg><svg class="icon play" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8l6 4-6 4zM22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0"/></svg></button>
+<button class="theme" aria-label="Toggle dark mode"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 14A9.3 9.3 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z"/></svg><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg></button>
+<a href="/#contact" class="btn primary">Let’s talk <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+<button class="toggle" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
 </div>
-  
-  <nav>
-    <div class="nav-logo">
-  <a href="../"><span>// </span>sabbir.akon</a>
-</div>
-
-<ul class="nav-links">
-  <li><a href="../">Home</a></li>
-  <li><a href="../#about">About</a></li>
-  <li><a href="../#skills">Skills</a></li>
-  <li><a href="../#contact">Contact</a></li>
-  <li>
-    <a class="nav-back" href="../">
-      <svg viewBox="0 0 24 24">
-        <line x1="19" x2="5" y1="12" y2="12"></line>
-        <polyline points="12 19 5 12 12 5"></polyline>
-      </svg>
-      Back
-    </a>
-  </li>
-</ul>
-  <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
-  <span></span><span></span><span></span>
-</button>
-  </nav>
-  
-  <div class="page-header reveal">
-    <div class="page-eyebrow">Portfolio / Projects</div>
-    <h1 class="page-title">All <span class="stroke">Projects</span></h1>
-    <p class="page-sub">A full archive of my work spanning machine learning research, web engineering, robotics, and more.</p>
-  </div>
-  
-  <div class="filter-bar reveal">
-    <button class="filter-btn active" data-cat="all">All <span class="fcount">0</span></button>
-    <button class="filter-btn f-ml" data-cat="ml">
-      <svg fill="none" height="10" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="10"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 002 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"></path></svg>
-      ML / AI <span class="fcount">0</span>
-    </button>
-    <button class="filter-btn" data-cat="web">
-      <svg fill="none" height="10" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="10"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15.3 15.3 0 010 20"></path></svg>
-      Web <span class="fcount">0</span>
-    </button>
-    <button class="filter-btn f-robotics" data-cat="robotics">
-      <svg fill="none" height="10" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="10"><rect height="10" rx="2" width="18" x="3" y="11"></rect><path d="M12 11V7M8 7h8"></path></svg>
-      Robotics <span class="fcount">0</span>
-    </button>
-    <button class="filter-btn f-other" data-cat="other">Other <span class="fcount">0</span></button>
-  </div>
-  
-  <div class="projects-section" id="projectsArchive"></div>
-  
-  <footer>
-  <div class="footer-left">© 2026 <span>Md. Sabbir Akon</span>. All rights reserved.</div>
-  <div class="footer-right">
-    Built with precision · Dhaka, Bangladesh 
-    <span style="margin: 0 8px; opacity: 0.5;">|</span> 
-    <a href="https://akonbro.github.io/feedback/" target="_blank" style="color: var(--accent); transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">Leave Feedback</a>
-  </div>
-</footer>
-
-  <script>
-    // PORTFOLIO PROJECTS DATA - EDIT THIS ARRAY TO UPDATE PROJECTS
-    const projectsData = [
-      { title: "Stochastic Resonance Clustering (SRC)", timeline: "Aug 2025 – Sep 2025", category: "ml", categoryLabel: "ML / AI", bullets: ["Non-deterministic deep clustering model with learnable stochasticity in an autoencoder latent space.", "Reduced suboptimal local minima common in deterministic clustering.", "Outperformed baseline K-Means and deterministic AE variants on Fashion-MNIST."], stack: ["Python", "PyTorch", "Unsupervised Learning"], links: [{ label: "GitHub", href: "https://github.com/akonBRO/Non-Deterministic-Unsupervised-Neural-Network-Model", type: "github" }] },
-      { title: "Travel Insurance Claim Prediction", timeline: "May 2025 – Jun 2025", category: "ml", categoryLabel: "ML / AI", bullets: ["Predictive model to estimate likelihood of travel insurance claims from demographic and trip data.", "Applied preprocessing and feature engineering to improve model performance."], stack: ["Python", "scikit-learn", "Feature Engineering"], links: [{ label: "GitHub", href: "https://github.com/akonBRO/Travel-Insurance-Claim-Prediction", type: "github" }] },
-      { title: "Electromber — Service Platform Prototype", timeline: "Jun 2025", category: "web", categoryLabel: "Web", bullets: ["Prototype platform connecting customers with verified electricians and plumbers.", "Designed user flow around fast service delivery and transparent pricing."], stack: ["React.js", "Tailwind CSS"], links: [{ label: "Live", href: "https://electromber.vercel.app/", type: "live" }] },
-      { title: "ClubSync — Club Management System", timeline: "Apr 2025 – May 2025", category: "web", categoryLabel: "Web", bullets: ["Full-stack MERN app for event scheduling, member management, and centralized communication.", "Built as CSE470 course project with real-world workflows."], stack: ["MongoDB", "Express", "React", "Node.js"], links: [{ label: "GitHub", href: "https://github.com/akonBRO/ClubSync", type: "github" }] },
-      { title: "OCA Management System", timeline: "Dec 2024 – Jan 2025", category: "web", categoryLabel: "Web", bullets: ["System to manage co-curricular event bookings, participation, and budget execution.", "Designed for students, clubs, and admin with live deployment."], stack: ["PHP", "MySQL", "JavaScript", "Bootstrap"], links: [{ label: "GitHub", href: "https://github.com/akonBRO/OCA-Management-System_CSE370", type: "github" }, { label: "Live", href: "https://bracu-oca.online/", type: "live" }] },
-      { title: "BRACU Summer'22 Football Team Website", timeline: "Aug 2023 – Sep 2024", category: "web", categoryLabel: "Web", bullets: ["Built and maintained a public website for a BRAC University football team.", "Managed content updates, responsive design, and team information structure."], stack: ["WordPress", "Web Development"], links: [{ label: "Live", href: "https://live-bracusummer22.pantheonsite.io/", type: "live" }] },
-      { title: "Apple Homepage Recreate (WordPress)", timeline: "Dec 2023", category: "web", categoryLabel: "Web", bullets: ["Recreated an Apple-style homepage layout for premium UI practice.", "Focused on responsive layout, visual accuracy, and clean spacing."], stack: ["WordPress", "HTML", "CSS"], links: [{ label: "Video", href: "https://drive.google.com/file/d/1tLG4AgYpMydkg_cNPmiCAiuZ4aOoQURN/view", type: "live" }] },
-      { title: "Automated River Cleaning Robot", timeline: "Dec 2024 – Jan 2025", category: "robotics", categoryLabel: "Robotics", bullets: ["Autonomous robot with obstacle avoidance and waste detection using ultrasonic sensors.", "Conveyor mechanism collects floating debris and stops when bin is full."], stack: ["Arduino", "C++", "Ultrasonic Sensors"], links: [{ label: "GitHub", href: "https://github.com/akonBRO/Automated-River-Cleaning-Robot", type: "github" }] },
-      { title: "Billing Software (Python)", timeline: "Jun 2023", category: "other", categoryLabel: "Other", bullets: ["Small billing workflow application built as a Python practice project."], stack: ["Python"], links: [{ label: "Video", href: "https://drive.google.com/file/d/1oX4dbwf4XchCeU9Jo6XypOy5lAraMB6J/view", type: "live" }] },
-      { title: "Modern City Revolution", timeline: "Jan 2020 – Jan 2021", category: "other", categoryLabel: "Other", bullets: ["Science-club project exploring smart city and sustainable urban design concepts.", "Contributed to winning the 7th DCSC National Science Expo and 42nd National Science Week recognition."], stack: ["Science Club Project"], links: [{ label: "Drive", href: "https://drive.google.com/file/d/1BNItq3kmIUj-aGEjEhnYBVaFNRUk6ne1/view", type: "live" }] }
-    ];
-
-    // Use projectsData directly
-    const getData = () => ({ projects: projectsData });
-
-    // Cursor (desktop only)
-    if (window.matchMedia('(pointer: fine)').matches) {
-      const dot=document.getElementById('curDot'),ring=document.getElementById('curRing');
-      let mx=0,my=0,rx=0,ry=0;
-      document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';});
-      (function l(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(l);})();
-    }
-    
-    window.addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('progress-bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100+'%';});
-   // ===== Mobile nav (projects page) =====
-const mobileNav = document.getElementById('mobileNav');
-const hamburger = document.getElementById('hamburger');
-const mobileClose = document.getElementById('mobileClose');
-
-function openMobile(){
-  mobileNav.classList.add('open');
-  mobileNav.setAttribute('aria-hidden','false');
-  hamburger.classList.add('is-open');
-  hamburger.setAttribute('aria-expanded','true');
-  document.body.classList.add('menu-open');
-}
-function closeMobile(){
-  mobileNav.classList.remove('open');
-  mobileNav.setAttribute('aria-hidden','true');
-  hamburger.classList.remove('is-open');
-  hamburger.setAttribute('aria-expanded','false');
-  document.body.classList.remove('menu-open');
-}
-
-hamburger?.addEventListener('click', openMobile);
-mobileClose?.addEventListener('click', closeMobile);
-
-// click outside sheet closes
-mobileNav?.addEventListener('click', (e)=>{
-  if (!e.target.closest('.mobile-sheet')) closeMobile();
-});
-
-// ESC closes
-document.addEventListener('keydown', (e)=>{
-  if(e.key === 'Escape' && mobileNav?.classList.contains('open')) closeMobile();
-});
-
-// for inline onclick="closeMobile()"
-window.closeMobile = closeMobile;
-    
-    const obs=new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting){e.target.classList.add('up');obs.unobserve(e.target);}});},{threshold:.08});
-    document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
-
-    // Category metadata
-    const CAT_META = {
-      ml:{label:"ML / AI Research", badge:"cat-ml"},
-      web:{label:"Web Development", badge:"cat-web"},
-      robotics:{label:"Robotics", badge:"cat-robotics"},
-      other:{label:"Other", badge:"cat-other"},
-    };
-
-    // Render projects from data.js
-    function renderArchive(){
-      const data = getData();
-      const host=document.getElementById('projectsArchive'); 
-      if(!host || !data.projects) return;
-      
-      const groups={ml:[], web:[], robotics:[], other:[]};
-      data.projects.forEach(p=>{ (groups[p.category]||groups.other).push(p); });
-
-      host.innerHTML = Object.entries(groups)
-        .filter(([k,arr])=>arr.length)
-        .map(([k,arr])=>{
-          const meta = CAT_META[k] || {label:"Projects", badge:"cat-other"};
-          const cards = arr.map(p=>{
-            const links=(p.links||[]).map(l=>{
-              const type = l.type || (String(l.href||"").includes("github.com") ? "github" : "live");
-              const icon = type==="github"
-                ? '<svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>'
-                : '<svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
-              return `<a class="proj-link" href="${l.href}" target="_blank" rel="noopener">${icon}${l.label|| (type==="github"?"GitHub":"Live")}</a>`;
-            }).join("");
-
-            const stack=(p.stack||[]).map(t=>`<span class="proj-tag">${t}</span>`).join("");
-            const bullets=(p.bullets||[]).map(b=>`<li>${b}</li>`).join("");
-            return `
-              <div class="proj-card reveal ${k}" data-cat="${p.category}">
-                <div class="proj-cat-badge ${meta.badge}">${p.categoryLabel || meta.label.replace(" Research","").replace(" Development","")}</div>
-                <div class="proj-title">${p.title}</div>
-                ${p.timeline?`<div class="proj-timeline">${p.timeline}</div>`:""}
-                <ul class="proj-desc">${bullets}</ul>
-                <div class="proj-stack">${stack}</div>
-                <div class="proj-links">${links}</div>
-              </div>`;
-          }).join("");
-
-          return `
-            <div class="cat-section" data-sec="${k}">
-              <div class="cat-label">${meta.label}</div>
-              <div class="proj-grid">${cards}</div>
-            </div>`;
-        }).join("");
-    }
-
-    function updateCounts(){
-      const data = getData();
-      const total=(data.projects||[]).length;
-      const counts = (data.projects||[]).reduce((acc,p)=>{acc[p.category]=(acc[p.category]||0)+1; return acc;},{});
-      document.querySelectorAll(".filter-btn").forEach(btn=>{
-        const cat=btn.dataset.cat || "all";
-        const span=btn.querySelector(".fcount");
-        if(!span) return;
-        span.textContent = (cat==="all") ? String(total) : String(counts[cat]||0);
-      });
-    }
-
-    function applyFilter(cat){
-      const cards = document.querySelectorAll("#projectsArchive .proj-card");
-      cards.forEach(c=>{
-        const ok = (cat==="all") || (c.getAttribute("data-cat")===cat);
-        c.style.display = ok ? "" : "none";
-      });
-      document.querySelectorAll("#projectsArchive .cat-section").forEach(sec=>{
-        const anyVisible = Array.from(sec.querySelectorAll(".proj-card")).some(c=>c.style.display!=="none");
-        sec.style.display = anyVisible ? "" : "none";
-      });
-    }
-
-    function wireFilters(){
-      const btns=document.querySelectorAll(".filter-btn");
-      if(!btns.length) return;
-      btns.forEach(b=>{
-        b.addEventListener("click", ()=>{
-          btns.forEach(x=>x.classList.remove("active"));
-          b.classList.add("active");
-          applyFilter(b.dataset.cat || "all");
-        });
-      });
-      const active = Array.from(btns).find(b=>b.classList.contains("active")) || btns[0];
-      applyFilter(active?.dataset.cat || "all");
-    }
-
-    // Initialize
-    document.addEventListener("DOMContentLoaded", ()=>{
-      renderArchive();
-      updateCounts();
-      wireFilters();
-      // Make all reveal elements visible
-      document.querySelectorAll('.reveal').forEach(el => el.classList.add('up'));
-    });
-
-    // Compatibility with existing onclick
-    window.filter = function(cat, el){
-      const btns=document.querySelectorAll(".filter-btn");
-      btns.forEach(x=>x.classList.remove("active"));
-      if(el) el.classList.add("active");
-      applyFilter(cat || "all");
-    };
-  </script>
-</body>
-</html>
+</div><div class="progress" aria-hidden="true"></div></header>
+<canvas id="atmosphere" aria-hidden="true"></canvas>
+<main id="main">
+<section class="wrap sub filterable"><div class="drawing art-projects" aria-hidden="true"><svg viewBox="0 0 420 160" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+<g opacity=".48" stroke-dasharray="5 6"><path d="M10 141 269 0M38 159 335 0M0 52l200 108M151 0l265 143M46 1l295 159"/></g>
+<path d="M65 35h18m-9-9v18m272 31h18m-9-9v18M118 74V30m153 51V32m-153 5h153m-151 6 8-12m131 12 8-12"/>
+<g transform="translate(150 82) scale(.82)"><g class="block-one"><path fill="#ffecd7" d="M0 0l44-24L88 0 44 24Z"/><path fill="#ff9058" d="M0 0v49l44 24V24Z"/><path fill="#f95a23" d="M88 0v49L44 73V24Z"/></g></g>
+<g transform="translate(224 82) scale(.82)"><g class="block-two"><path fill="#ffecd7" d="M0 0l44-24L88 0 44 24Z"/><path fill="#ff9058" d="M0 0v49l44 24V24Z"/><path fill="#f95a23" d="M88 0v49L44 73V24Z"/></g></g>
+<g transform="translate(187 102) scale(.82)"><path fill="#ffecd7" d="M0 0l44-24L88 0 44 24Z"/><path fill="#ff9058" d="M0 0v49l44 24V24Z"/><path fill="#f95a23" d="M88 0v49L44 73V24Z"/></g>
+<g transform="translate(187 58) scale(.82)"><g class="block-three"><path fill="#ffecd7" d="M0 0l44-24L88 0 44 24Z"/><path fill="#ff9058" d="M0 0v49l44 24V24Z"/><path fill="#f95a23" d="M88 0v49L44 73V24Z"/></g></g></svg></div><a href="/#projects" class="all"><svg class="icon back" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5m6 6-6-6 6-6"/></svg> Featured work</a>
+<div class="section-head"><h1>All projects<span>.</span></h1><label class="search"><svg class="icon magnify" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0ZM16 16l5 5"/></svg><input type="search" aria-label="Search projects" placeholder="Search projects or tools"></label></div>
+<div class="filters" role="group" aria-label="Categories"><button aria-pressed="true">All</button>
+<button aria-pressed="false">Games</button>
+<button aria-pressed="false">Web</button>
+<button aria-pressed="false">Automation</button>
+<button aria-pressed="false">Systems</button>
+<button aria-pressed="false">Robotics</button>
+<button aria-pressed="false">ML / AI</button>
+<button aria-pressed="false">Design</button></div>
+<p role="status" class="empty" hidden>No projects match. Try another search or category.</p>
+<h2 class="sr">Project list</h2><div class="cards"><article class="project" data-category="Games" data-tools="React|TypeScript|Supabase|Vite|PostgreSQL|LiveKit" data-search="polashi online a bilingual social deduction game for five to ten friends, based on playground inc.’s bangladeshi board game. everyone needs to see the outcome of a vote without seeing anyone else’s ballot. the server holds the full match state and sends each player a personal view, restoring their role and clues when they reconnect. friends can join by phone or desktop, talk over live voice or chat, and watch as spectators. i tested the rules in 6,000 simulated matches and checked multiplayer flows across chromium, firefox and webkit. react typescript supabase vite postgresql livekit">
+  <div class="banner illustrated" aria-hidden="true" data-poster="/public/covers/polashi.svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460">
+<linearGradient id="polashi-bg" x2=".9" y2="1"><stop stop-color="#200e18"/><stop offset="1" stop-color="#892b30"/></linearGradient><rect width="800" height="460" fill="url(#polashi-bg)"/>
+    <g stroke="#ffca76" fill="none" opacity=".3"><circle cx="605" cy="218" r="100"/><circle cx="605" cy="218" r="118"/><circle cx="605" cy="218" r="136"/><circle cx="605" cy="218" r="154"/><circle cx="605" cy="218" r="172"/><circle cx="605" cy="218" r="190"/><circle cx="605" cy="218" r="208"/><circle cx="605" cy="218" r="226"/><circle cx="605" cy="218" r="244"/><circle cx="605" cy="218" r="262"/><circle cx="605" cy="218" r="280"/><circle cx="605" cy="218" r="298"/><circle cx="605" cy="218" r="316"/><circle cx="605" cy="218" r="334"/></g>
+    <g class="playing-card" style="--angle:24deg"><g transform="translate(508 84) rotate(-24 80 255)">
+    <rect width="176" height="267" rx="14" fill="#351822" stroke="#edc88d" stroke-width="4"/>
+    <rect x="12" y="12" width="152" height="243" fill="none" stroke="#edc88d"/>
+    <path fill="#ffda93" d="M31 97l35 26 22-43 22 43 35-26-21 66H52Zm22 74h70v9H53Z"/></g></g><g class="playing-card" style="--angle:2deg"><g transform="translate(508 84) rotate(-2 80 255)">
+    <rect width="176" height="267" rx="14" fill="#c07a49" stroke="#edc88d" stroke-width="4"/>
+    <rect x="12" y="12" width="152" height="243" fill="none" stroke="#edc88d"/>
+    <path fill="#ffda93" d="M31 97l35 26 22-43 22 43 35-26-21 66H52Zm22 74h70v9H53Z"/></g></g><g class="playing-card" style="--angle:-20deg"><g transform="translate(508 84) rotate(20 80 255)">
+    <rect width="176" height="267" rx="14" fill="#591620" stroke="#edc88d" stroke-width="4"/>
+    <rect x="12" y="12" width="152" height="243" fill="none" stroke="#edc88d"/>
+    <path fill="#ffda93" d="M31 97l35 26 22-43 22 43 35-26-21 66H52Zm22 74h70v9H53Z"/></g></g>
+    <text x="62" y="237" font-size="103" font-weight="bold" letter-spacing="-3" fill="#ffdfa6" font-family="Arial,sans-serif">Polashi</text><text x="70" y="293" font-size="34" font-weight="bold" letter-spacing="-3" fill="#ffdfa6" font-family="Arial,sans-serif">O N L I N E</text></svg></div>
+  <div class="card-body">
+  <h3><a href="/projects/polashi/">Polashi Online <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></h3>
+  <p>A bilingual social deduction game for five to ten friends, based on Playground Inc.’s Bangladeshi board game.</p><ul class="tags"><li><img class="tool-icon react" src="/public/tech/react.svg" alt="" width="24" height="24" loading="lazy">React</li>
+<li><img class="tool-icon typescript" src="/public/tech/typescript.svg" alt="" width="24" height="24" loading="lazy">TypeScript</li>
+<li><img class="tool-icon supabase" src="/public/tech/supabase.svg" alt="" width="24" height="24" loading="lazy">Supabase</li>
+<li>Vite</li>
+<li><img class="tool-icon postgresql" src="/public/tech/postgresql.svg" alt="" width="24" height="24" loading="lazy">PostgreSQL</li>
+<li>LiveKit</li></ul>
+  <div class="links"><a href="https://www.linkedin.com/in/akon-sabbir/" target="_blank" rel="noopener">LinkedIn <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+  </div></article>
+<article class="project" data-category="Web" data-tools="Next.js|Express|MongoDB|TypeScript" data-search="doctor tracker a dashboard for managing patient records and doctor assignments at clinics in bangladesh. staff can filter patient records by doctor and see how registrations change over time. the forms support bangla names and local addresses. an express api serves the dashboard, and a lead administrator controls invitations. every administrator signs in with a second factor. next.js express mongodb atlas typescript">
+  <div class="banner illustrated" aria-hidden="true" data-poster="/public/covers/doctor-tracker.svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460">
+<linearGradient id="doctor-tracker-bg" x2=".9" y2="1"><stop stop-color="#023238"/><stop offset="1" stop-color="#0a8b83"/></linearGradient><rect width="800" height="460" fill="url(#doctor-tracker-bg)"/>
+    <g stroke="#75ffe4" stroke-width="1.4" fill="none">
+    <path opacity="0.18" d="M-40 255 C280 60 350 800 850 60"/><path opacity="0.19" d="M-40 262 C280 72 350 791 850 66"/><path opacity="0.20" d="M-40 269 C280 84 350 782 850 72"/><path opacity="0.22" d="M-40 276 C280 96 350 773 850 78"/><path opacity="0.23" d="M-40 283 C280 108 350 764 850 84"/><path opacity="0.24" d="M-40 290 C280 120 350 755 850 90"/><path opacity="0.26" d="M-40 297 C280 132 350 746 850 96"/><path opacity="0.27" d="M-40 304 C280 144 350 737 850 102"/><path opacity="0.28" d="M-40 311 C280 156 350 728 850 108"/><path opacity="0.29" d="M-40 318 C280 168 350 719 850 114"/><path opacity="0.30" d="M-40 325 C280 180 350 710 850 120"/><path opacity="0.32" d="M-40 332 C280 192 350 701 850 126"/><path opacity="0.33" d="M-40 339 C280 204 350 692 850 132"/><path opacity="0.34" d="M-40 346 C280 216 350 683 850 138"/><path opacity="0.35" d="M-40 353 C280 228 350 674 850 144"/><path opacity="0.37" d="M-40 360 C280 240 350 665 850 150"/><path opacity="0.38" d="M-40 367 C280 252 350 656 850 156"/><path opacity="0.39" d="M-40 374 C280 264 350 647 850 162"/><path opacity="0.41" d="M-40 381 C280 276 350 638 850 168"/><path opacity="0.42" d="M-40 388 C280 288 350 629 850 174"/><path opacity="0.43" d="M-40 395 C280 300 350 620 850 180"/><path opacity="0.44" d="M-40 402 C280 312 350 611 850 186"/><path opacity="0.46" d="M-40 409 C280 324 350 602 850 192"/><path opacity="0.47" d="M-40 416 C280 336 350 593 850 198"/><path opacity="0.48" d="M-40 423 C280 348 350 584 850 204"/><path opacity="0.49" d="M-40 430 C280 360 350 575 850 210"/><path opacity="0.51" d="M-40 437 C280 372 350 566 850 216"/><path opacity="0.52" d="M-40 444 C280 384 350 557 850 222"/><path opacity="0.53" d="M-40 451 C280 396 350 548 850 228"/><path opacity="0.54" d="M-40 458 C280 408 350 539 850 234"/><path opacity="0.55" d="M-40 465 C280 420 350 530 850 240"/><path opacity="0.57" d="M-40 472 C280 432 350 521 850 246"/><path opacity="0.58" d="M-40 479 C280 444 350 512 850 252"/><path opacity="0.59" d="M-40 486 C280 456 350 503 850 258"/><path opacity="0.60" d="M-40 493 C280 468 350 494 850 264"/><path opacity="0.62" d="M-40 500 C280 480 350 485 850 270"/><path opacity="0.63" d="M-40 507 C280 492 350 476 850 276"/><path opacity="0.64" d="M-40 514 C280 504 350 467 850 282"/><path opacity="0.66" d="M-40 521 C280 516 350 458 850 288"/><path opacity="0.67" d="M-40 528 C280 528 350 449 850 294"/>
+    </g>
+    <path class="pulse-line" pathLength="1" d="M0 130h457l23-38 24 64 42-135 26 109h228" stroke="#47efc4" stroke-width="4" fill="none" opacity=".45"/>
+    <path class="pulse" d="M77 213h34v-34h38v34h34v38h-34v34h-38v-34H77Z" fill="#73ffda"/>
+    <text x="207" y="255" font-size="75" font-weight="bold" letter-spacing="-3" fill="white" font-family="Arial,sans-serif">Doctor Tracker</text></svg></div>
+  <div class="card-body">
+  <h3><a href="/projects/doctor-tracker/">Doctor Tracker <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></h3>
+  <p>A dashboard for managing patient records and doctor assignments at clinics in Bangladesh.</p><ul class="tags"><li><img class="tool-icon nextjs" src="/public/tech/nextjs.svg" alt="" width="24" height="24" loading="lazy">Next.js</li>
+<li><img class="tool-icon express" src="/public/tech/express.svg" alt="" width="24" height="24" loading="lazy">Express</li>
+<li><img class="tool-icon mongodb" src="/public/tech/mongodb.svg" alt="" width="24" height="24" loading="lazy">MongoDB Atlas</li>
+<li><img class="tool-icon typescript" src="/public/tech/typescript.svg" alt="" width="24" height="24" loading="lazy">TypeScript</li></ul>
+  <div class="links"><a href="https://doctor-tracker-nine-beige.vercel.app/" target="_blank" rel="noopener">Live site <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+<a href="https://github.com/akonBRO/doctor_tracker" target="_blank" rel="noopener">GitHub <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+  </div></article>
+<article class="project" data-category="Web" data-tools="Next.js|Tailwind CSS|Hono|PostgreSQL" data-search="bright educations a tutor marketplace where families in bangladesh can compare teachers and request a match. parents can start with a subject, grade or neighbourhood, then review qualifications and availability before contacting a tutor. teachers can register and browse tuition jobs. the site combines a next.js interface with a hono backend and postgresql. next.js tailwind css hono postgresql">
+  <div class="banner illustrated" aria-hidden="true" data-poster="/public/covers/bright.svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460">
+<linearGradient id="bright-bg" x2=".9" y2="1"><stop stop-color="#1c48cd"/><stop offset="1" stop-color="#579aff"/></linearGradient><rect width="800" height="460" fill="url(#bright-bg)"/>
+    <circle cx="672" cy="172" r="190" fill="#ffdb70"/>
+    <g class="cap"><path d="M477 158l162-66 163 66-165 65Z" fill="#122a70"/>
+    <path d="M540 198v58q99 74 196 0v-58l-98 41Z" fill="#163d9a"/>
+    <path stroke="white" stroke-width="7" fill="none" d="M638 153l-121 12v105"/>
+    <circle cx="517" cy="270" r="12" fill="white"/></g>
+    <text x="57" y="208" font-size="100" font-weight="bold" letter-spacing="-3" fill="white" font-family="Arial,sans-serif">Bright</text><text x="61" y="290" font-size="75" font-weight="bold" letter-spacing="-3" fill="white" font-family="Arial,sans-serif">Educations</text></svg></div>
+  <div class="card-body">
+  <h3><a href="/projects/bright/">Bright Educations <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></h3>
+  <p>A tutor marketplace where families in Bangladesh can compare teachers and request a match.</p><ul class="tags"><li><img class="tool-icon nextjs" src="/public/tech/nextjs.svg" alt="" width="24" height="24" loading="lazy">Next.js</li>
+<li><img class="tool-icon tailwindcss" src="/public/tech/tailwindcss.svg" alt="" width="24" height="24" loading="lazy">Tailwind CSS</li>
+<li>Hono</li>
+<li><img class="tool-icon postgresql" src="/public/tech/postgresql.svg" alt="" width="24" height="24" loading="lazy">PostgreSQL</li></ul>
+  <div class="links"><a href="https://brighteducations.com/" target="_blank" rel="noopener">Live site <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+  </div></article>
+<article class="project" data-category="Web" data-tools="Next.js|MongoDB|NextAuth.js|Tailwind CSS" data-search="nextern a campus career platform that brings job listings, interview practice and alumni mentoring together. students can compare their skills with job requirements, prepare a résumé and explore internships or freelance work. employers manage recruitment while universities follow student progress. our team built nextern for cse471 at brac university and placed second runner-up at the system analysis and design project showcase 4.0. next.js 15 mongodb nextauth.js tailwind css">
+  <div class="banner illustrated" aria-hidden="true" data-poster="/public/covers/nextern.svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460">
+<linearGradient id="nextern-bg" x2=".9" y2="1"><stop stop-color="#1e105b"/><stop offset="1" stop-color="#7547ff"/></linearGradient><rect width="800" height="460" fill="url(#nextern-bg)"/>
+    <linearGradient id="nextern-p" x2=".9" y2="1"><stop stop-color="#cdbbff"/><stop offset="1" stop-color="#6542fb"/></linearGradient><linearGradient id="nextern-q" x2=".9" y2="1"><stop stop-color="#7b59ff"/><stop offset="1" stop-color="#241471"/></linearGradient>
+    <g style="--i:0" class="step" transform="translate(260 530)">
+      <path fill="url(#nextern-q)" d="M0 0l115-46v334L0 315Z"/>
+      <path fill="url(#nextern-p)" d="M0 0l-88-50v300l88 65Z"/>
+      <path fill="#d7ceff" d="M0 0l-88-50L27-96l88 50Z"/>
+      </g><g style="--i:1" class="step" transform="translate(363 466)">
+      <path fill="url(#nextern-q)" d="M0 0l115-46v334L0 315Z"/>
+      <path fill="url(#nextern-p)" d="M0 0l-88-50v300l88 65Z"/>
+      <path fill="#d7ceff" d="M0 0l-88-50L27-96l88 50Z"/>
+      </g><g style="--i:2" class="step" transform="translate(466 402)">
+      <path fill="url(#nextern-q)" d="M0 0l115-46v334L0 315Z"/>
+      <path fill="url(#nextern-p)" d="M0 0l-88-50v300l88 65Z"/>
+      <path fill="#d7ceff" d="M0 0l-88-50L27-96l88 50Z"/>
+      </g><g style="--i:3" class="step" transform="translate(569 338)">
+      <path fill="url(#nextern-q)" d="M0 0l115-46v334L0 315Z"/>
+      <path fill="url(#nextern-p)" d="M0 0l-88-50v300l88 65Z"/>
+      <path fill="#d7ceff" d="M0 0l-88-50L27-96l88 50Z"/>
+      </g><g style="--i:4" class="step" transform="translate(672 274)">
+      <path fill="url(#nextern-q)" d="M0 0l115-46v334L0 315Z"/>
+      <path fill="url(#nextern-p)" d="M0 0l-88-50v300l88 65Z"/>
+      <path fill="#d7ceff" d="M0 0l-88-50L27-96l88 50Z"/>
+      </g><g style="--i:5" class="step" transform="translate(775 210)">
+      <path fill="url(#nextern-q)" d="M0 0l115-46v334L0 315Z"/>
+      <path fill="url(#nextern-p)" d="M0 0l-88-50v300l88 65Z"/>
+      <path fill="#d7ceff" d="M0 0l-88-50L27-96l88 50Z"/>
+      </g><g style="--i:6" class="step" transform="translate(878 146)">
+      <path fill="url(#nextern-q)" d="M0 0l115-46v334L0 315Z"/>
+      <path fill="url(#nextern-p)" d="M0 0l-88-50v300l88 65Z"/>
+      <path fill="#d7ceff" d="M0 0l-88-50L27-96l88 50Z"/>
+      </g>
+    <g fill="none" stroke="white" opacity=".18"><path d="M330 0l-520 285"/><path d="M405 0l-520 285"/><path d="M480 0l-520 285"/><path d="M555 0l-520 285"/><path d="M630 0l-520 285"/><path d="M705 0l-520 285"/></g>
+    <path fill="white" d="M78 247v-73h19l37 44v-44h20v73h-20l-36-43v43Z"/>
+    <path class="launch" fill="#c4ff56" d="M128 148h52v52l-15-15v-22h-22Z"/>
+    <text x="182" y="246" font-size="91" font-weight="bold" letter-spacing="-3" fill="white" font-family="Arial,sans-serif">Nextern</text></svg></div>
+  <div class="card-body">
+  <h3><a href="/projects/nextern/">Nextern <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></h3>
+  <p>A campus career platform that brings job listings, interview practice and alumni mentoring together.</p><ul class="tags"><li><img class="tool-icon nextjs" src="/public/tech/nextjs.svg" alt="" width="24" height="24" loading="lazy">Next.js 15</li>
+<li><img class="tool-icon mongodb" src="/public/tech/mongodb.svg" alt="" width="24" height="24" loading="lazy">MongoDB</li>
+<li>NextAuth.js</li>
+<li><img class="tool-icon tailwindcss" src="/public/tech/tailwindcss.svg" alt="" width="24" height="24" loading="lazy">Tailwind CSS</li></ul>
+  <div class="links"><a href="https://nextern-virid.vercel.app/" target="_blank" rel="noopener">Live site <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+<a href="https://github.com/akonBRO/nextern" target="_blank" rel="noopener">GitHub <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+  </div></article>
+<article class="project" data-category="Automation" data-tools="Node.js|Playwright|SQLite|Express|Telegram Bot API|Server-Sent Events" data-search="busalert bd a ticket monitor that alerts travellers on telegram when new buses or seats appear on a route. the bd ticket notifier bot lets travellers save routes in telegram or a web dashboard. playwright checks listings from bdtickets, shohoz and shyamoli. the service compares page content and json responses with earlier results, sends an alert when availability increases and streams updates to the dashboard. node.js playwright sqlite express telegram bot api server-sent events">
+  <div class="banner illustrated" aria-hidden="true" data-poster="/public/covers/busalert.svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460">
+<linearGradient id="busalert-bg" x2=".9" y2="1"><stop stop-color="#ffdc69"/><stop offset="1" stop-color="#ff9c25"/></linearGradient><rect width="800" height="460" fill="url(#busalert-bg)"/>
+    <g fill="none" stroke="white" opacity=".28" stroke-width="14">
+    <path d="M-10 60l230 55L430-9m-230 550L450 48l405 116M35-10l141 480m355-17L825 22M-20 322l860 70M611-90 490 600"/>
+    </g>
+    <path class="route" d="M-40 321C195 465 437 341 493 301S576 114 458 80Q383 58 362 124" fill="none" stroke="#512d17" stroke-dasharray="13 14" stroke-width="5"/>
+    <g class="coach" transform="translate(524 100) rotate(-8 100 110)">
+    <rect fill="#462209" opacity=".25" x="-18" y="211" rx="35" width="260" height="35"/>
+    <path stroke="#202332" stroke-width="29" stroke-linecap="round" d="M40 187v35m140 0v-35"/>
+    <rect width="220" height="207" fill="#222735" rx="45"/>
+    <rect x="11" y="43" width="198" height="99" rx="17" fill="#a9e8ee"/>
+    <path fill="#fff" opacity=".65" d="M66 43h57l-66 99H17ZM146 43h18l-64 99H82Z"/>
+    <rect x="60" y="14" width="100" height="16" rx="8" fill="#ffbe30"/>
+    <circle cx="39" cy="174" r="15" fill="white"/><circle cx="181" cy="174" r="15" fill="white"/>
+    <path stroke="#fff" stroke-width="6" d="M80 169h60m-60 12h60"/>
+    </g><text x="54" y="256" font-size="81" font-weight="bold" letter-spacing="-3" fill="#202332" font-family="Arial,sans-serif">BusAlert BD</text></svg></div>
+  <div class="card-body">
+  <h3><a href="/projects/busalert/">BusAlert BD <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></h3>
+  <p>A ticket monitor that alerts travellers on Telegram when new buses or seats appear on a route.</p><ul class="tags"><li><img class="tool-icon nodejs" src="/public/tech/nodejs.svg" alt="" width="24" height="24" loading="lazy">Node.js</li>
+<li><img class="tool-icon playwright" src="/public/tech/playwright.svg" alt="" width="24" height="24" loading="lazy">Playwright</li>
+<li><img class="tool-icon sqlite" src="/public/tech/sqlite.svg" alt="" width="24" height="24" loading="lazy">SQLite</li>
+<li><img class="tool-icon express" src="/public/tech/express.svg" alt="" width="24" height="24" loading="lazy">Express</li>
+<li>Telegram Bot API</li>
+<li>Server-Sent Events</li></ul>
+  <div class="links"><a href="https://www.linkedin.com/in/akon-sabbir/" target="_blank" rel="noopener">LinkedIn <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+  </div></article>
+<article class="project" data-category="Web" data-tools="Next.js|Vercel" data-search="future companies a service website for people selling used furniture and home appliances in eastern saudi arabia. the site shows which items the company buys, from sofas to air conditioners. visitors in dammam, khobar, qatif and jubail can check the service area and call the business directly to discuss a sale. next.js vercel">
+  <div class="banner"><img src="/public/covers/future.svg" alt="" width="800" height="460" loading="lazy"></div>
+  <div class="card-body">
+  <h3><a href="/projects/future/">Future Companies <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></h3>
+  <p>A service website for people selling used furniture and home appliances in eastern Saudi Arabia.</p><ul class="tags"><li><img class="tool-icon nextjs" src="/public/tech/nextjs.svg" alt="" width="24" height="24" loading="lazy">Next.js</li>
+<li><img class="tool-icon vercel" src="/public/tech/vercel.svg" alt="" width="24" height="24" loading="lazy">Vercel</li></ul>
+  <div class="links"><a href="https://saudi-web.vercel.app/" target="_blank" rel="noopener">Live site <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+<a href="https://github.com/akonBRO/saudi" target="_blank" rel="noopener">GitHub <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+  </div></article>
+<article class="project" data-category="Web" data-tools="React|Express|MongoDB|Socket.IO" data-search="bracu share a student workspace with course boards, direct messages and a shared calendar. course pages keep posts and discussions together. students can track dates on a calendar and continue a conversation privately through direct messages. the node.js server handles sign-in, course membership and events. react express mongodb socket.io">
+  <div class="banner"><img src="/public/covers/bracu-share.svg" alt="" width="800" height="460" loading="lazy"></div>
+  <div class="card-body">
+  <h3><a href="/projects/bracu-share/">BRACU Share <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></h3>
+  <p>A student workspace with course boards, direct messages and a shared calendar.</p><ul class="tags"><li><img class="tool-icon react" src="/public/tech/react.svg" alt="" width="24" height="24" loading="lazy">React</li>
+<li><img class="tool-icon express" src="/public/tech/express.svg" alt="" width="24" height="24" loading="lazy">Express</li>
+<li><img class="tool-icon mongodb" src="/public/tech/mongodb.svg" alt="" width="24" height="24" loading="lazy">MongoDB</li>
+<li>Socket.IO</li></ul>
+  <div class="links"><a href="https://github.com/akonBRO/bracu-share" target="_blank" rel="noopener">GitHub <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+  </div></article>
+<article class="project" data-category="Systems" data-tools="Cisco Packet Tracer|VLSM|DHCP|DNS" data-search="pasadena network a simulated network linking research labs, residential users and shared services. i sized each subnet for its expected host count, used dhcp for clients and assigned fixed addresses to servers. web, email and dns services span the network. static and dynamic routing connect the zones, with floating static routes as backup paths. cisco packet tracer vlsm dhcp dns">
+  <div class="banner"><img src="/public/covers/pasadena.svg" alt="" width="800" height="460" loading="lazy"></div>
+  <div class="card-body">
+  <h3><a href="/projects/pasadena/">Pasadena Network <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></h3>
+  <p>A simulated network linking research labs, residential users and shared services.</p><ul class="tags"><li>Cisco Packet Tracer</li>
+<li>VLSM</li>
+<li>DHCP</li>
+<li>DNS</li></ul>
+  <div class="links"><a href="https://github.com/akonBRO/CSE421/tree/HEAD/Lab%20Project" target="_blank" rel="noopener">GitHub <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+  </div></article>
+<article class="project" data-category="Systems" data-tools="x86 Assembly|emu8086" data-search="cinebook a cinema booking simulation with user accounts, interactive seat maps and purchase history. the program stores movie prices and account information in memory. nested loops draw a five-by-six seating plan for each movie. selecting a seat checks availability, marks the booking and updates the user’s history. x86 assembly emu8086">
+  <div class="banner"><img src="/public/covers/cinebook.svg" alt="" width="800" height="460" loading="lazy"></div>
+  <div class="card-body">
+  <h3><a href="/projects/cinebook/">CineBook <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></h3>
+  <p>A cinema booking simulation with user accounts, interactive seat maps and purchase history.</p><ul class="tags"><li>x86 Assembly</li>
+<li>emu8086</li></ul>
+  <div class="links"><a href="https://github.com/akonBRO/CineBook" target="_blank" rel="noopener">GitHub <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+  </div></article>
+<article class="project" data-category="Robotics" data-tools="PID control|Sensors|Robotics" data-search="bot_bhai an autonomous line follower built for the wild line rush challenge at spectra 3.0. the track included sharp intersections and 15 cm breaks in the guide line. our team integrated the sensors and tuned the pid controller at speed. repeated runs helped us isolate where steering corrections arrived too late. pid control sensors robotics">
+  <div class="banner"><img src="/public/covers/line-robot.svg" alt="" width="800" height="460" loading="lazy"></div>
+  <div class="card-body">
+  <h3><a href="/projects/line-robot/">BOT_BHAI <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></h3>
+  <p>An autonomous line follower built for the Wild Line Rush challenge at Spectra 3.0.</p><ul class="tags"><li>PID control</li>
+<li>Sensors</li>
+<li>Robotics</li></ul>
+  <div class="links"><a href="https://www.linkedin.com/in/akon-sabbir/" target="_blank" rel="noopener">LinkedIn <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+  </div></article>
+<article class="project" data-category="ML / AI" data-tools="Python|PyTorch|Unsupervised learning" data-search="stochastic resonance clustering a deep clustering experiment that introduces learnable noise into an autoencoder’s latent space. stochastic resonance clustering (src) explores whether controlled randomness can help a model move away from poor local minima. on fashion-mnist, the model outperformed k-means and deterministic autoencoder variants in the project experiments. python pytorch unsupervised learning">
+  <div class="banner"><img src="/public/covers/src.svg" alt="" width="800" height="460" loading="lazy"></div>
+  <div class="card-body">
+  <h3><a href="/projects/src/">Stochastic Resonance Clustering <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></h3>
+  <p>A deep clustering experiment that introduces learnable noise into an autoencoder’s latent space.</p><ul class="tags"><li><img class="tool-icon python" src="/public/tech/python.svg" alt="" width="24" height="24" loading="lazy">Python</li>
+<li><img class="tool-icon pytorch" src="/public/tech/pytorch.svg" alt="" width="24" height="24" loading="lazy">PyTorch</li>
+<li>Unsupervised learning</li></ul>
+  <div class="links"><a href="https://github.com/akonBRO/Non-Deterministic-Unsupervised-Neural-Network-Model" target="_blank" rel="noopener">GitHub <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+  </div></article>
+<article class="project" data-category="Games" data-tools="Python|OpenGL" data-search="3d plane adventure a flight game with two camera perspectives, obstacle courses and a race to collect rewards. obstacle run and rapid reward use keyboard and mouse controls. collisions reduce the plane’s 100 health points. power mode lets players shoot obstacles, while ghost mode protects them from rain. players can switch between cockpit and chase views. python opengl">
+  <div class="banner"><img src="/public/covers/plane.svg" alt="" width="800" height="460" loading="lazy"></div>
+  <div class="card-body">
+  <h3><a href="/projects/plane/">3D Plane Adventure <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></h3>
+  <p>A flight game with two camera perspectives, obstacle courses and a race to collect rewards.</p><ul class="tags"><li><img class="tool-icon python" src="/public/tech/python.svg" alt="" width="24" height="24" loading="lazy">Python</li>
+<li><img class="tool-icon opengl" src="/public/tech/opengl.svg" alt="" width="24" height="24" loading="lazy">OpenGL</li></ul>
+  <div class="links"><a href="https://github.com/akonBRO/CSE423/tree/HEAD/Project" target="_blank" rel="noopener">GitHub <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+  </div></article>
+<article class="project" data-category="Systems" data-tools="C|File systems|GCC" data-search="minivsfs two command-line tools for building and populating a miniature file system image. the builder takes the image size and inode count as inputs. the second utility inserts a text file and writes the updated image. i tested the workflow with files of different lengths for the cse321 operating systems project. c file systems gcc">
+  <div class="banner"><img src="/public/covers/minivsfs.svg" alt="" width="800" height="460" loading="lazy"></div>
+  <div class="card-body">
+  <h3><a href="/projects/minivsfs/">MiniVSFS <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></h3>
+  <p>Two command-line tools for building and populating a miniature file system image.</p><ul class="tags"><li><img class="tool-icon c" src="/public/tech/c.svg" alt="" width="24" height="24" loading="lazy">C</li>
+<li>File systems</li>
+<li>GCC</li></ul>
+  <div class="links"><a href="https://github.com/akonBRO/CSE321/tree/HEAD/Final_Project" target="_blank" rel="noopener">GitHub <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+  </div></article>
+<article class="project" data-category="Web" data-tools="React|Tailwind CSS" data-search="electromber a service booking prototype for finding verified electricians and plumbers. the prototype follows a household or business from choosing a repair to finding a technician. it puts service details and pricing up front so customers can compare options before requesting help. react tailwind css">
+  <div class="banner"><img src="/public/covers/electromber.svg" alt="" width="800" height="460" loading="lazy"></div>
+  <div class="card-body">
+  <h3><a href="/projects/electromber/">Electromber <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></h3>
+  <p>A service booking prototype for finding verified electricians and plumbers.</p><ul class="tags"><li><img class="tool-icon react" src="/public/tech/react.svg" alt="" width="24" height="24" loading="lazy">React</li>
+<li><img class="tool-icon tailwindcss" src="/public/tech/tailwindcss.svg" alt="" width="24" height="24" loading="lazy">Tailwind CSS</li></ul>
+  <div class="links"><a href="https://electromber.vercel.app/" target="_blank" rel="noopener">Live site <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+<a href="https://github.com/akonBRO/Electromber--Prototype" target="_blank" rel="noopener">GitHub <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+  </div></article>
+<article class="project" data-category="ML / AI" data-tools="Python|scikit-learn|Feature engineering" data-search="travel insurance claim prediction a comparison of classifiers for estimating the likelihood of a travel insurance claim. the notebook cleans demographic and travel data, encodes categories and scales numeric features. it compares logistic regression, decision trees, random forests, support vector machines and a neural network using confusion matrices, classification reports and accuracy. python scikit-learn feature engineering">
+  <div class="banner"><img src="/public/covers/insurance.svg" alt="" width="800" height="460" loading="lazy"></div>
+  <div class="card-body">
+  <h3><a href="/projects/insurance/">Travel Insurance Claim Prediction <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></h3>
+  <p>A comparison of classifiers for estimating the likelihood of a travel insurance claim.</p><ul class="tags"><li><img class="tool-icon python" src="/public/tech/python.svg" alt="" width="24" height="24" loading="lazy">Python</li>
+<li><img class="tool-icon scikitlearn" src="/public/tech/scikitlearn.svg" alt="" width="24" height="24" loading="lazy">scikit-learn</li>
+<li>Feature engineering</li></ul>
+  <div class="links"><a href="https://github.com/akonBRO/Travel-Insurance-Claim-Prediction" target="_blank" rel="noopener">GitHub <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+  </div></article>
+<article class="project" data-category="Web" data-tools="React|Node.js|MongoDB|Express" data-search="clubsync a shared space for university clubs to schedule events, maintain rosters and send announcements. the cse470 project brings event calendars and member roles into one application. organisers can update events and broadcast changes, while members can sign in and check the latest schedule on mobile or desktop. react node.js mongodb express">
+  <div class="banner"><img src="/public/covers/clubsync.svg" alt="" width="800" height="460" loading="lazy"></div>
+  <div class="card-body">
+  <h3><a href="/projects/clubsync/">ClubSync <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></h3>
+  <p>A shared space for university clubs to schedule events, maintain rosters and send announcements.</p><ul class="tags"><li><img class="tool-icon react" src="/public/tech/react.svg" alt="" width="24" height="24" loading="lazy">React</li>
+<li><img class="tool-icon nodejs" src="/public/tech/nodejs.svg" alt="" width="24" height="24" loading="lazy">Node.js</li>
+<li><img class="tool-icon mongodb" src="/public/tech/mongodb.svg" alt="" width="24" height="24" loading="lazy">MongoDB</li>
+<li><img class="tool-icon express" src="/public/tech/express.svg" alt="" width="24" height="24" loading="lazy">Express</li></ul>
+  <div class="links"><a href="https://github.com/akonBRO/ClubSync" target="_blank" rel="noopener">GitHub <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+  </div></article>
+<article class="project" data-category="Systems" data-tools="Python|Command line" data-search="banking system a console application for practising basic banking transactions in python. users create accounts, transfer funds, deposit or withdraw money and review transactions. the exercise keeps records in memory so the focus stays on account logic and balance updates. python command line">
+  <div class="banner"><img src="/public/covers/bank.svg" alt="" width="800" height="460" loading="lazy"></div>
+  <div class="card-body">
+  <h3><a href="/projects/bank/">Banking System <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></h3>
+  <p>A console application for practising basic banking transactions in Python.</p><ul class="tags"><li><img class="tool-icon python" src="/public/tech/python.svg" alt="" width="24" height="24" loading="lazy">Python</li>
+<li>Command line</li></ul>
+  <div class="links"><a href="https://github.com/akonBRO/Project_BankingSystem" target="_blank" rel="noopener">GitHub <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+  </div></article>
+<article class="project" data-category="Robotics" data-tools="Arduino|C++|Ultrasonic sensors" data-search="automated river cleaning robot a floating robot that collects surface debris and steers around obstacles. ultrasonic sensors help the robot detect obstacles and monitor the collection bin. motors guide the platform while a conveyor lifts floating waste out of the water. when the bin fills up, the controller stops the conveyor. arduino c++ ultrasonic sensors">
+  <div class="banner illustrated" aria-hidden="true" data-poster="/public/covers/river.svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460">
+<linearGradient id="river-bg" x2=".9" y2="1"><stop stop-color="#083649"/><stop offset="1" stop-color="#007f95"/></linearGradient><rect width="800" height="460" fill="url(#river-bg)"/>
+    <circle cx="625" cy="164" r="109" fill="#ffd684"/>
+    <path d="M0 350 Q180 311 381 338T800 297V460H0Z" fill="#018fa2"/>
+    <g class="skimmer">
+      <path d="M450 251H770L713 319H499Z" fill="#d7f8ed"/>
+      <path d="M486 295h246l-19 24H499Z" fill="#fc6335"/>
+      <path d="M522 251v-94h133v94M573 157v-37h35v37" fill="#14394c"/>
+      <path d="M535 171h46v43h-46zm59 0h46v43h-46z" fill="#7ae9dd"/>
+      <circle cx="591" cy="119" r="14" fill="#f55625"/>
+      <path d="M555 95q36-35 72 0M538 77q53-52 106 0" class="ping" stroke="#174259" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M659 245l100 82" stroke="#15394b" stroke-linecap="round" stroke-width="30"/>
+      <path class="route" d="M659 245l100 82" stroke="#7ae9dd" stroke-dasharray="12 15" stroke-width="13"/>
+    </g>
+    <path class="wake" d="M-40 340q60-25 120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0" stroke="#7ae9dd" opacity="0.8" stroke-width="5" fill="none"/><path class="wake" d="M-40 368q60-25 120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0" stroke="#7ae9dd" opacity="0.67" stroke-width="5" fill="none"/><path class="wake" d="M-40 396q60-25 120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0" stroke="#7ae9dd" opacity="0.54" stroke-width="5" fill="none"/><path class="wake" d="M-40 424q60-25 120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0" stroke="#7ae9dd" opacity="0.41000000000000003" stroke-width="5" fill="none"/><path class="wake" d="M-40 452q60-25 120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0" stroke="#7ae9dd" opacity="0.28" stroke-width="5" fill="none"/>
+    <text x="43" y="192" font-size="59" font-weight="bold" letter-spacing="-3" fill="white" font-family="Arial,sans-serif">River Cleaning</text><text x="43" y="272" font-size="79" font-weight="bold" letter-spacing="-3" fill="white" font-family="Arial,sans-serif">Robot</text></svg></div>
+  <div class="card-body">
+  <h3><a href="/projects/river/">Automated River Cleaning Robot <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></h3>
+  <p>A floating robot that collects surface debris and steers around obstacles.</p><ul class="tags"><li><img class="tool-icon arduino" src="/public/tech/arduino.svg" alt="" width="24" height="24" loading="lazy">Arduino</li>
+<li><img class="tool-icon cplusplus" src="/public/tech/cplusplus.svg" alt="" width="24" height="24" loading="lazy">C++</li>
+<li>Ultrasonic sensors</li></ul>
+  <div class="links"><a href="https://github.com/akonBRO/Automated-River-Cleaning-Robot" target="_blank" rel="noopener">GitHub <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+  </div></article>
+<article class="project" data-category="Web" data-tools="PHP|MySQL|JavaScript|Bootstrap" data-search="oca management system a database project for managing co-curricular activities at brac university. students, clubs and administrators can coordinate bookings, participation and event spending through a shared system. the cse370 project used a relational database to connect those records. the original deployment at bracu-oca.online is offline. php mysql javascript bootstrap">
+  <div class="banner"><img src="/public/covers/oca.svg" alt="" width="800" height="460" loading="lazy"></div>
+  <div class="card-body">
+  <h3><a href="/projects/oca/">OCA Management System <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></h3>
+  <p>A database project for managing co-curricular activities at BRAC University.</p><ul class="tags"><li><img class="tool-icon php" src="/public/tech/php.svg" alt="" width="24" height="24" loading="lazy">PHP</li>
+<li><img class="tool-icon mysql" src="/public/tech/mysql.svg" alt="" width="24" height="24" loading="lazy">MySQL</li>
+<li><img class="tool-icon javascript" src="/public/tech/javascript.svg" alt="" width="24" height="24" loading="lazy">JavaScript</li>
+<li><img class="tool-icon bootstrap" src="/public/tech/bootstrap.svg" alt="" width="24" height="24" loading="lazy">Bootstrap</li></ul>
+  <div class="links"><a href="https://github.com/akonBRO/OCA-Management-System_CSE370" target="_blank" rel="noopener">GitHub <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+  </div></article>
+<article class="project" data-category="Web" data-tools="WordPress|Responsive design" data-search="bracu summer ’22 football the official website for brac university’s summer 2022 football team. i built and maintained the team website, organised team information and published updates through wordpress. the layout adapted to phone and desktop screens. the original site at live-bracusummer22.pantheonsite.io is offline. wordpress responsive design">
+  <div class="banner"><img src="/public/covers/football.svg" alt="" width="800" height="460" loading="lazy"></div>
+  <div class="card-body">
+  <h3><a href="/projects/football/">BRACU Summer ’22 Football <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></h3>
+  <p>The official website for BRAC University’s Summer 2022 football team.</p><ul class="tags"><li><img class="tool-icon wordpress" src="/public/tech/wordpress.svg" alt="" width="24" height="24" loading="lazy">WordPress</li>
+<li>Responsive design</li></ul>
+  <div class="links"><a href="https://www.linkedin.com/in/akon-sabbir/" target="_blank" rel="noopener">LinkedIn <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+  </div></article>
+<article class="project" data-category="Web" data-tools="WordPress|HTML|CSS" data-search="apple homepage study a wordpress recreation of the apple homepage to practise responsive layout and typography. i studied the spacing between product images, headings and links, then rebuilt the layout at different screen widths. the exercise focused on matching the original visual hierarchy as the page reflowed. wordpress html css">
+  <div class="banner"><img src="/public/covers/apple.svg" alt="" width="800" height="460" loading="lazy"></div>
+  <div class="card-body">
+  <h3><a href="/projects/apple/">Apple Homepage Study <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></h3>
+  <p>A WordPress recreation of the Apple homepage to practise responsive layout and typography.</p><ul class="tags"><li><img class="tool-icon wordpress" src="/public/tech/wordpress.svg" alt="" width="24" height="24" loading="lazy">WordPress</li>
+<li>HTML</li>
+<li>CSS</li></ul>
+  <div class="links"><a href="https://www.linkedin.com/in/akon-sabbir/" target="_blank" rel="noopener">LinkedIn <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+  </div></article>
+<article class="project" data-category="Systems" data-tools="Python" data-search="billing software a small python application for preparing a bill. this early programming exercise follows the steps of entering purchase details, calculating the amount due and presenting the bill. i used it to practise taking user input and formatting the result in python. python">
+  <div class="banner"><img src="/public/covers/billing.svg" alt="" width="800" height="460" loading="lazy"></div>
+  <div class="card-body">
+  <h3><a href="/projects/billing/">Billing Software <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></h3>
+  <p>A small Python application for preparing a bill.</p><ul class="tags"><li><img class="tool-icon python" src="/public/tech/python.svg" alt="" width="24" height="24" loading="lazy">Python</li></ul>
+  <div class="links"><a href="https://www.linkedin.com/in/akon-sabbir/" target="_blank" rel="noopener">LinkedIn <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+  </div></article>
+<article class="project" data-category="Design" data-tools="Science club|Urban design" data-search="modern city revolution a science exhibition project exploring sustainable infrastructure and smart city design. our science club presented an urban design concept at two exhibitions. the project won the display competition at the 7th dcsc national science exposition and placed sixth at the 42nd national science and technology week. science club urban design">
+  <div class="banner"><img src="/public/covers/city.svg" alt="" width="800" height="460" loading="lazy"></div>
+  <div class="card-body">
+  <h3><a href="/projects/city/">Modern City Revolution <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></h3>
+  <p>A science exhibition project exploring sustainable infrastructure and smart city design.</p><ul class="tags"><li>Science club</li>
+<li>Urban design</li></ul>
+  <div class="links"><a href="https://drive.google.com/file/d/1BNItq3kmIUj-aGEjEhnYBVaFNRUk6ne1/view" target="_blank" rel="noopener">Project file <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+  </div></article></div></section></main>
+<footer class="wrap"><span>© 2026 Md. Sabbir Akon</span><a href="/feedback/">Leave feedback <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="#main">Back to top ↑</a></footer>
+</body></html>

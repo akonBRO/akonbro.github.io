@@ -20,12 +20,7 @@
   background:radial-gradient(ellipse 44% 68% at 21% 62%,#3356aa46,transparent),#111722
 }
 .chapter-intro{position:relative;align-self:start}
-.chapter .years{
-  display:flex;align-items:center;gap:14px;font-size:15px;font-weight:700;
-  letter-spacing:.08em;text-transform:uppercase;color:var(--tone)
-}
-.years .icon{width:25px;height:25px;stroke-width:1.4}
-.chapter h2{margin:12px 0 0 -.045em;font-size:clamp(46px,5.75vw,78px);letter-spacing:-.06em;line-height:1.09}
+.chapter h2{margin:0 0 0 -.045em;font-size:clamp(46px,5.75vw,78px);letter-spacing:-.06em;line-height:1.09}
 .sculpture{display:block;width:113%;margin:22px 0 -22px -10%;height:auto;aspect-ratio:500/430}
 .milestone{
   display:grid;grid-template-columns:60px 1fr;gap:clamp(18px,1.8vw,28px);
@@ -71,14 +66,11 @@
   .chapter-intro{display:flex;align-items:center;justify-content:space-between}
   .sculpture{width:40%;max-width:245px;margin:-20px -1% -16px 0}
   .chapter h2{font-size:clamp(40px,7.8vw,66px)}
-  .chapter .years{font-size:13px;gap:10px}
   .milestone p{max-width:64ch}
 }
 @media(max-width:580px){
   .chapter{gap:32px;padding-block:48px 56px}
-  .chapter h2{font-size:9.25vw;margin-top:4px}
-  .chapter .years{font-size:12px;letter-spacing:.035em;gap:8px}
-  .years .icon{width:19px}
+  .chapter h2{font-size:9.25vw}
   .sculpture{width:42%;margin-right:-3%}
   .milestone{padding-block:26px;grid-template-columns:44px 1fr;gap:14px}
   .milestone .mark{width:44px;height:44px}

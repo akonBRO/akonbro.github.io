@@ -159,8 +159,6 @@ const clubEntries = list(clubs,([title,org,date,note])=>{
 
 function chapter(id,title,entries) {
   const work = id === 'experience'
-  const start = entries.at(-1)[2].match(/\d{4}/)[0]
-  const end = entries[0][2].split(' ').at(-1)
   const records = list(entries,([role,org,date,note],index)=>{
     const badge = mark(org.split(/,| · /)[0]) || `<span class="mark monogram" aria-hidden="true">Z</span>`
     const description = work ? `<p>${esc(note)}</p>`
@@ -174,9 +172,7 @@ function chapter(id,title,entries) {
   })
   return `<section id="${id}" class="block chapter" aria-labelledby="${id}-title">
     <div class="chapter-intro">
-      <div><span class="years">${start}<span class="sr"> to </span>${icon('arrow')}${end}</span>
-        <h2 id="${id}-title">${title}</h2>
-      </div>
+      <h2 id="${id}-title">${title}</h2>
       <canvas class="sculpture" width="500" height="430" aria-hidden="true"></canvas>
     </div>
     <div class="milestones">${records}</div>

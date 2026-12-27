@@ -224,9 +224,10 @@ ${toolBelt}
 </section>
 ${research(icon)}
 <section id="about" class="block split">
-<div>${heading('About me')}<p class="lead">I like building software around the small frustrations people run into every day.</p>
-<p>In Dhaka, finding a bus seat can mean refreshing several booking sites. I built <a href="/projects/busalert/">BusAlert BD</a> so a traveller can save a route once and get a message when a seat opens up.</p>
-<p>Outside work, I’ve organised student events, competed in robotics and played goalkeeper for my university house team.</p></div>
+<div>${heading('About me')}<p class="lead">I’m Sabbir Akon, a full-stack developer based in Dhaka, Bangladesh.</p>
+<p>I got my start maintaining WordPress sites and later moved into backend development. Today I build web applications at AlgoVerse, where I get to shape both how a feature works and how it feels to use.</p>
+<p>I earned my degree in Computer Science and Engineering at BRAC University. Along the way, I competed in robotics and researched how deep learning can help interpret medical images.</p>
+<p>I joined the university’s Computer Club as a general member and went on to lead event planning as Assistant Director. I also played goalkeeper for Dhanshiri House. Both roles taught me to stay calm and communicate clearly under pressure.</p></div>
 ${skyline}
 </section>
 <section id="skills" class="block">${scene("skills")}${heading('Skills & tools')}<div class="skill-grid">${list(skills,([title,description,examples])=>`<details class="skill">
